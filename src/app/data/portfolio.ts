@@ -95,7 +95,7 @@ export const PROFILE: Profile = {
   location: 'Kitchener, ON, Canada',
   email: 'dakshds2616@gmail.com',
   resumeUrl: '/files/Daksh_Pathak.pdf',
-  portrait: '/profiles/daksh-portrait.jpg',
+  portrait: '/profiles/daksh-headshot.jpg',
   summary: [
     'I’m a results-driven full stack developer with 4+ years of experience building scalable web applications with Angular (14–19), React, Node.js and GraphQL.',
     'I design intuitive, mobile-first interfaces, integrate RESTful and GraphQL APIs, and keep apps fast through lazy loading and solid state management. I’ve worked in Agile/Scrum teams across Canada and India, and I enjoy mentoring developers and owning high-quality deliverables in fast-paced environments.',
