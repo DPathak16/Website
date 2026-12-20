@@ -1,17 +1,41 @@
-<section id="contact" class="contact-section">
-  <h2>Let's Connect And Collaborate</h2>
-  <!-- <form>
-    <input type="text" placeholder="Your Name" required />
-    <input type="email" placeholder="Your Email" required />
-    <textarea placeholder="Your Message" required></textarea>
-    <button type="submit">Send</button>
-  </form> -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="panel" appReveal>
+      <div class="glow" aria-hidden="true"></div>
 
+      <p class="eyebrow">Contact</p>
+      <h2 class="title">Let’s build something great together.</h2>
+      <p class="lead">
+        Have a project, a role, or just want to talk Angular and frontend architecture? My inbox is always
+        open.
+      </p>
 
-  <div class="contact-icons">
-    <!-- Loop through contactLinks dynamically -->
-    <a *ngFor="let link of contactLinks" [href]="link.url" target="_blank" aria-label="link.name">
-      <img [src]="link.icon" [alt]="link.name + ' Icon'" />
-    </a>
+      <div class="email-row">
+        <a class="btn btn-primary" [href]="'mailto:' + profile.email">
+          <app-icon name="mail" />
+          {{ profile.email }}
+        </a>
+        <button type="button" class="btn btn-ghost copy" (click)="copyEmail()">
+          <app-icon [name]="copied() ? 'check' : 'copy'" />
+          {{ copied() ? 'Copied' : 'Copy email' }}
+        </button>
+        <span class="sr-only" aria-live="polite">{{ copied() ? 'Email address copied' : '' }}</span>
+      </div>
+
+      <ul class="links">
+        @for (link of links; track link.label) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener">
+              <app-icon [name]="link.icon" />
+              {{ link.label }}
+              <app-icon name="arrow-up-right" class="arrow" />
+            </a>
+          </li>
+        }
+        <li>
+          <span><app-icon name="pin" /> {{ profile.location }}</span>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>

@@ -1,10 +1,57 @@
-<nav class="navbar">
-  <div class="logo">MyPortfolio</div>
-  <ul class="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<header class="nav" [class.scrolled]="scrolled() || menuOpen()">
+  <div class="container nav-inner">
+    <a href="#top" class="brand" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">DP</span>
+      <span class="brand-name">Daksh Pathak</span>
+    </a>
+
+    <nav class="links" aria-label="Primary">
+      @for (link of links; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          [class.active]="active() === link.id"
+          [attr.aria-current]="active() === link.id ? 'location' : null"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="icon-btn theme-toggle"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      >
+        <app-icon name="sun" class="sun" />
+        <app-icon name="moon" class="moon" />
+      </button>
+      <a class="btn btn-primary btn-sm resume" [href]="resumeUrl" target="_blank" rel="noopener">
+        <app-icon name="download" />
+        Résumé
+      </a>
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        (click)="toggleMenu()"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" [class.open]="menuOpen()" aria-label="Mobile">
+    <div class="container">
+      @for (link of links; track link.id) {
+        <a [href]="'#' + link.id" (click)="closeMenu()">{{ link.label }}</a>
+      }
+      <a class="btn btn-primary" [href]="resumeUrl" target="_blank" rel="noopener" (click)="closeMenu()">
+        <app-icon name="download" />
+        Download résumé
+      </a>
+    </div>
+  </nav>
+</header>

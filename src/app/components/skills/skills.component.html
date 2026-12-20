@@ -1,97 +1,57 @@
-<header class="skill-header">
-  <h1 class="fascinate-inline-regular">Technical Skills</h1>
-  <p class="skill-description fugaz-one-regular">
-    Explore my expertise in various technologies, categorized into Frontend, Backend, and Tools.
-  </p>
-</header>
-<p-tabs value="0" scrollable>
-  <p-tablist>
-    <ng-template #previcon>
-      <i class="pi pi-minus"></i>
-    </ng-template>
-    <p-tab value="0" class="flex items-center !gap-2">
-      <!-- <p-avatar image="/logos/frontend.png" shape="circle"></p-avatar> -->
-      <span class="font-bold whitespace-nowrap">Frontend</span>
-    </p-tab>
-    <p-tab value="1" class="flex items-center !gap-2">
-      <!-- <p-avatar image="assets/images/backend.png" shape="circle"></p-avatar> -->
-      <span class="font-bold whitespace-nowrap">Backend</span>
-    </p-tab>
-    <p-tab value="2" class="flex items-center !gap-2">
-      <!-- <p-avatar image="assets/images/tools.png" shape="circle"></p-avatar> -->
-      <span class="font-bold whitespace-nowrap">Tools</span>
-      <!-- <p-badge value="3"></p-badge> -->
-    </p-tab>
-    <ng-template #nexticon>
-      <i class="pi pi-plus"></i>
-    </ng-template>
-  </p-tablist>
-  <p-tabpanels>
-    <p-tabpanel value="0">
-      <div class="skills-grid">
-        <p-card *ngFor="let skill of frontendSkills" class="skill-card">
-          <ng-template pTemplate="header">
-            <img [src]="skill.img" [alt]="skill.name" class="skill-img" />
-          </ng-template>
-          <div class="skill-body">
-            <h4 class="bebas-neue-regular">{{ skill.name }}</h4>
-            <p class="righteous-regular">{{ skill.description }}</p>
-            <div class="skill-level">
-              <i
-                *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
-                class="pi"
-                [ngClass]="i < skill.level ? 'pi-star-fill' : 'pi-star'"
-                [style.color]="i < skill.level ? '#facc15' : '#d1d5db'"
-              >
-              </i>
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title">A toolkit sharpened over 4+ years of shipping.</h2>
+      <p class="section-lead">
+        Deepest in the Angular ecosystem, comfortable across the stack, and fluent in the tools teams rely on
+        every day.
+      </p>
+    </div>
+
+    <div class="groups">
+      @for (group of groups; track group.id; let i = $index) {
+        <article class="card group" appReveal [revealDelay]="i * 110">
+          <header>
+            <span class="icon-tile"><app-icon [name]="group.icon" /></span>
+            <h3>{{ group.title }}</h3>
+          </header>
+
+          <ul class="skills">
+            @for (skill of group.skills; track skill.name; let j = $index) {
+              <li class="skill">
+                <span class="name">{{ skill.name }}</span>
+                <span class="level">{{ label(skill.level) }}</span>
+                <span class="meter" role="img" [attr.aria-label]="skill.level + ' out of 5'">
+                  @for (n of segments; track n) {
+                    <i [class.on]="n <= skill.level" [style.--i]="j * 5 + n"></i>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+
+          @if (group.alsoUsed?.length) {
+            <div class="also">
+              <p class="mono">Also used</p>
+              <div class="chips">
+                @for (item of group.alsoUsed; track item) {
+                  <span class="chip">{{ item }}</span>
+                }
+              </div>
             </div>
-          </div>
-        </p-card>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="card practices" appReveal>
+      <h3>How I work</h3>
+      <div class="chips">
+        @for (practice of practices; track practice) {
+          <span class="chip chip-accent">{{ practice }}</span>
+        }
       </div>
-    </p-tabpanel>
-    <p-tabpanel value="1">
-      <div class="skills-grid">
-        <p-card *ngFor="let skill of backendSkills" class="skill-card">
-          <ng-template pTemplate="header">
-            <img [src]="skill.img" [alt]="skill.name" class="skill-img" />
-          </ng-template>
-          <div class="skill-body">
-            <h4 class="bebas-neue-regular">{{ skill.name }}</h4>
-            <p class="righteous-regular">{{ skill.description }}</p>
-            <div class="skill-level">
-              <i
-                *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
-                class="pi"
-                [ngClass]="i < skill.level ? 'pi-star-fill' : 'pi-star'"
-                [style.color]="i < skill.level ? '#facc15' : '#d1d5db'"
-              >
-              </i>
-            </div>
-          </div>
-        </p-card>
-      </div>
-    </p-tabpanel>
-    <p-tabpanel value="2">
-      <div class="skills-grid">
-        <p-card *ngFor="let skill of toolsSkills" class="skill-card">
-          <ng-template pTemplate="header">
-            <img [src]="skill.img" [alt]="skill.name" class="skill-img" />
-          </ng-template>
-          <div class="skill-body">
-            <h4 class="bebas-neue-regular">{{ skill.name }}</h4>
-            <p class="righteous-regular">{{ skill.description }}</p>
-            <div class="skill-level">
-              <i
-                *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
-                class="pi"
-                [ngClass]="i < skill.level ? 'pi-star-fill' : 'pi-star'"
-                [style.color]="i < skill.level ? '#facc15' : '#d1d5db'"
-              >
-              </i>
-            </div>
-          </div>
-        </p-card>
-      </div>
-    </p-tabpanel>
-  </p-tabpanels>
-</p-tabs>
+    </div>
+  </div>
+</section>

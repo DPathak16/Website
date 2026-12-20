@@ -1,11 +1,53 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
+import { NAV_LINKS, PROFILE } from '../../data/portfolio';
+import { IconComponent } from '../../shared/icon.component';
+import { ThemeService } from '../../shared/theme.service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [IconComponent],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.css'
+  styleUrl: './navbar.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:scroll)': 'onScroll()',
+    '(window:resize)': 'onScroll()',
+    '(document:keydown.escape)': 'closeMenu()',
+  },
 })
 export class NavbarComponent {
+  protected readonly theme = inject(ThemeService);
+  protected readonly links = NAV_LINKS;
+  protected readonly resumeUrl = PROFILE.resumeUrl;
 
+  protected readonly scrolled = signal(false);
+  protected readonly menuOpen = signal(false);
+  protected readonly active = signal('');
+
+  constructor() {
+    afterNextRender(() => this.onScroll());
+  }
+
+  protected onScroll(): void {
+    this.scrolled.set(window.scrollY > 12);
+    this.active.set(this.sectionAtReadingLine());
+  }
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  /** The nav section that spans a line just above the middle of the viewport, if any. */
+  private sectionAtReadingLine(): string {
+    const line = window.innerHeight * 0.45;
+    for (const link of this.links) {
+      const rect = document.getElementById(link.id)?.getBoundingClientRect();
+      if (rect && rect.top <= line && rect.bottom > line) return link.id;
+    }
+    return '';
+  }
 }

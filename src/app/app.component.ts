@@ -1,42 +1,30 @@
-import { Component, HostListener } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
-// Update the path below if 'header.component' is in a different folder
-// import { NavbarComponent } from './components/navbar/navbar.component';
-// import { FooterComponent } from './components/footer/footer.component';
-import { SkillsComponent } from './components/skills/skills.component';
-// import { ProjectsComponent } from './components/projects/projects.component';
-import { HeroComponent } from './components/hero/hero.component';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AboutComponent } from './components/about/about.component';
 import { ContactComponent } from './components/contact/contact.component';
-import { ExperienceComponent } from './components/experience/experience.component';
 import { EducationComponent } from './components/education/education.component';
-import {OfferingsComponent} from './components/offerings/offerings.component';
-import { HttpClientModule } from '@angular/common/http';
+import { ExperienceComponent } from './components/experience/experience.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { HeroComponent } from './components/hero/hero.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { ProjectsComponent } from './components/projects/projects.component';
+import { ServicesComponent } from './components/services/services.component';
+import { SkillsComponent } from './components/skills/skills.component';
 
 @Component({
   selector: 'app-root',
   imports: [
-    // FooterComponent,
-    SkillsComponent,
-    // ProjectsComponent,
+    NavbarComponent,
+    HeroComponent,
     AboutComponent,
-    ContactComponent,
-    CommonModule,
-    HttpClientModule, // /Add HttpClientModule here
+    ServicesComponent,
+    SkillsComponent,
     ExperienceComponent,
+    ProjectsComponent,
     EducationComponent,
-    OfferingsComponent,
-    HeroComponent
+    ContactComponent,
+    FooterComponent,
   ],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppComponent {
-  title = 'Website';
-
-  @HostListener('window:beforeunload', ['$event'])
-  unloadHandler(event: Event) {
-    window.scrollTo(0, 0);
-  }
-}
+export class AppComponent {}

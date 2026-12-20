@@ -1,46 +1,26 @@
-<section class="about-section">
-  <div class="container">
-    <div class="about-content">
-      <div class="about-text">
-        <h1 class="title goblin-one-regular">Daksh Pathak</h1>
-        <h2 class="subtitle righteous-regular">Full Stack Developer</h2>
-        <ul class="description">
-          <li>
-            💻 <strong>Full Stack Developer</strong> with 4+ years of experience
-            in scalable web applications.
-          </li>
-          <li>
-            ⚡ Proficient in <strong>Angular (14–19)</strong>,
-            <strong>React</strong>, <strong>Node.js</strong>, and
-            <strong>GraphQL</strong>.
-          </li>
-          <li>
-            🎨 Expertise in <strong>mobile-first UI design</strong>,
-            <strong>RESTful/GraphQL API integration</strong>, and
-            <strong>performance optimization</strong>.
-          </li>
-          <li>
-            🚀 Skilled in <strong>lazy loading</strong>,
-            <strong>state management</strong>, and
-            <strong>component-based architecture</strong>.
-          </li>
-          <li>
-            📈 Strong background in <strong>Agile/Scrum workflows</strong> and
-            <strong>UI/UX design</strong>.
-          </li>
-          <li>
-            🌟 Proven leadership in <strong>mentoring teams</strong> and
-            delivering high-quality results in fast-paced environments.
-          </li>
-        </ul>
-        <div class="buttons">
-        <!-- <a href="mailto:dakshds2616@gmail.com" class="btn-transparent">📩 Contact Me</a> -->
-          <a href="/files/Daksh_Pathak.pdf" class="btn-transparent" target="_blank">📄 Download Resume</a>
-        </div>
-      </div>
-      <div class="about-image">
-        <img src="/profiles/profile3.jpg" alt="Daksh Pathak's Profile Picture" />
-      </div>
+<section id="about" class="section">
+  <div class="container grid">
+    <div class="intro" appReveal>
+      <p class="eyebrow">About me</p>
+      <h2 class="section-title">I turn complex requirements into interfaces people enjoy using.</h2>
+      @for (paragraph of profile.summary; track $index) {
+        <p class="text">{{ paragraph }}</p>
+      }
+      <ul class="facts">
+        <li><app-icon name="pin" /> {{ profile.location }}</li>
+        <li><app-icon name="briefcase" /> Angular Developer at Nova Tech</li>
+        <li><app-icon name="cap" /> Web Development, Conestoga College</li>
+      </ul>
     </div>
+
+    <ul class="highlights">
+      @for (item of highlights; track item.title; let i = $index) {
+        <li class="card card-hover highlight" appReveal [revealDelay]="(i % 2) * 90">
+          <span class="icon-tile"><app-icon [name]="item.icon" /></span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </li>
+      }
+    </ul>
   </div>
 </section>

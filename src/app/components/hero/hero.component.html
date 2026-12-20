@@ -1,24 +1,84 @@
-<!-- <div class="hero-bg-video">
-  <video autoplay muted loop playsinline>
-    <source src="/main_bg.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
-  </video>
-</div> -->
-<div class="hero-wrapper">
-  <div class="line-container">
-    <div
-      class="line-text"
-      *ngFor="let line of lines; let i = index"
-      #lineRef
-    >
-      <ng-container *ngFor="let word of line.split(' ')">
-        <span class="word carter-one-regular">
-          <ng-container *ngFor="let letter of word.split('')">
-            <span class="letter">{{ letter }}</span>
-          </ng-container>
-          <span class="letter">&nbsp;</span>
-        </span>
-      </ng-container>
+<section id="top" class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="copy">
+      <p class="status">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Angular Developer at Nova Tech<span class="where"> · {{ profile.location }}</span></span>
+      </p>
+
+      <h1 class="title">
+        <span class="hello">Hi, I’m</span>
+        {{ profile.name }}
+      </h1>
+      <p class="role">
+        {{ profile.role }} <span class="slash" aria-hidden="true">/</span> <span class="muted">Angular specialist</span>
+      </p>
+      <p class="tagline">{{ profile.tagline }}</p>
+
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">
+          View my work
+          <app-icon name="arrow-right" />
+        </a>
+        <a [href]="profile.resumeUrl" class="btn btn-ghost" target="_blank" rel="noopener">
+          <app-icon name="download" />
+          Download résumé
+        </a>
+      </div>
+
+      <ul class="socials" aria-label="Find me online">
+        @for (link of socials; track link.label) {
+          <li>
+            <a
+              class="icon-btn"
+              [href]="link.url"
+              [attr.aria-label]="link.label"
+              [attr.target]="link.icon === 'mail' ? null : '_blank'"
+              rel="noopener"
+            >
+              <app-icon [name]="link.icon" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="visual">
+      <div class="portrait">
+        <img
+          [src]="profile.portrait"
+          alt="Portrait of Daksh Pathak"
+          width="900"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
+
+      <figure class="code-card" aria-label="A TypeScript snippet describing Daksh">
+        <div class="code-head" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span>daksh.ts</span>
+        </div>
+<pre><code><span class="k">const</span> <span class="v">daksh</span> = &#123;
+  role: <span class="s">'Full Stack Developer'</span>,
+  stack: [<span class="s">'Angular'</span>, <span class="s">'React'</span>, <span class="s">'Node.js'</span>],
+  yearsOfExperience: <span class="n">4</span>, <span class="c">// and counting</span>
+  basedIn: <span class="s">'Kitchener, ON'</span>,
+&#125;;</code></pre>
+      </figure>
     </div>
   </div>
-</div>
+
+  <div class="container">
+    <dl class="stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

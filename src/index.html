@@ -1,38 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <title>PortfolioAngular</title>
+    <title>Daksh Pathak · Full Stack Developer</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Daksh Pathak is a full stack developer in Kitchener, Ontario with 4+ years of experience building scalable Angular, React and Node.js applications."
+    />
+    <meta name="author" content="Daksh Pathak" />
+    <meta name="theme-color" content="#0b0b0d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Daksh Pathak · Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Angular, React and Node.js developer building fast, scalable and accessible web applications."
+    />
+    <meta property="og:image" content="/profiles/daksh-portrait.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bebas+Neue&family=Caprasimo&family=Carter+One&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Fascinate+Inline&family=Fugaz+One&family=Goblin+One&family=Gravitas+One&family=Lilita+One&family=Lora:ital,wght@0,700;1,700&family=Lugrasimo&family=Righteous&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Apply the saved theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+            if (saved === 'light') {
+              document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f8f6f2');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <div id="app-loader">
-      <div class="card full-screen">
-        <div class="loader">
-          <p class="caprasimo-regular">loading</p>
-          <div class="words">
-            <span class="word cormorant-garamond-fontStyle">Code</span>
-            <span class="word cormorant-garamond-fontStyle">Logic</span>
-            <span class="word cormorant-garamond-fontStyle">Animation</span>
-            <span class="word cormorant-garamond-fontStyle">Styles</span>
-            <span class="word cormorant-garamond-fontStyle">Design</span>
-            <span class="word cormorant-garamond-fontStyle">Development</span>
-            <span class="word cormorant-garamond-fontStyle">Testing</span>
-            <span class="word cormorant-garamond-fontStyle">Deployment</span>
-            <span class="word cormorant-garamond-fontStyle">Maintenance</span>
-            <span class="word cormorant-garamond-fontStyle">Optimization</span>
-            <span class="word cormorant-garamond-fontStyle">Code</span>
-          </div>
-        </div>
-      </div>
-    </div>
     <app-root></app-root>
   </body>
 </html>

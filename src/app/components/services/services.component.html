@@ -1,0 +1,26 @@
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <p class="eyebrow">What I do</p>
+      <h2 class="section-title">End-to-end web development, with the frontend as my home turf.</h2>
+    </div>
+
+    <ol class="services">
+      @for (service of services; track service.title; let i = $index) {
+        <li class="card card-hover service" appReveal [revealDelay]="i * 100">
+          <div class="top">
+            <span class="icon-tile"><app-icon [name]="service.icon" /></span>
+            <span class="num mono" aria-hidden="true">0{{ i + 1 }}</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.text }}</p>
+          <ul class="points">
+            @for (point of service.points; track point) {
+              <li><app-icon name="check" /> {{ point }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
