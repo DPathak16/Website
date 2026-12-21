@@ -1,0 +1,128 @@
+:host {
+  display: block;
+}
+
+.terminal {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.65;
+  cursor: text;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-subtle);
+}
+
+.lights {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.lights i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.lights i:first-child { background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:last-child { background: #28c840; }
+
+.screen {
+  height: 12.5rem;
+  overflow-y: auto;
+  padding: 0.75rem 1rem 0.5rem;
+  color: var(--text-muted);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.row {
+  min-height: 1.65em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.row:has(.prompt) {
+  margin-top: 0.35rem;
+  color: var(--text);
+}
+
+.prompt {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.muted { color: var(--text-subtle); }
+.accent { color: var(--accent); }
+.success { color: var(--success); }
+.error { color: #f87171; }
+.strong { color: var(--text); font-weight: 500; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  caret-color: var(--accent);
+}
+
+.terminal:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.quick button {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.quick button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+:host-context([data-theme='light']) .error {
+  color: #dc2626;
+}

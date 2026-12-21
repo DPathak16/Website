@@ -27,7 +27,15 @@
 
     <ul class="grid">
       @for (project of visible(); track project.name; let i = $index) {
-        <li class="card card-hover project" appReveal [revealDelay]="(i % 3) * 90">
+        <li
+          class="card card-hover project"
+          [id]="'project-' + project.id"
+          [class.is-dimmed]="focus.dims(project.uses)"
+          [class.is-match]="focus.matches(project.uses)"
+          appReveal
+          appTilt
+          [revealDelay]="(i % 3) * 90"
+        >
           <div class="top">
             <span class="icon-tile"><app-icon [name]="project.icon" /></span>
             <span class="category mono">{{ project.category }}</span>

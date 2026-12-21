@@ -1,0 +1,47 @@
+<div class="terminal" (click)="focusInput()">
+  <div class="bar">
+    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="title">daksh&#64;portfolio: ~</span>
+  </div>
+
+  <div class="screen" #screen>
+    <div role="log" aria-live="polite" aria-label="Terminal output">
+      @for (row of lines(); track $index) {
+        @if (row.command !== undefined) {
+          <p class="row"><span class="prompt" aria-hidden="true">$</span> {{ row.command }}</p>
+        } @else {
+          <p class="row">
+            @for (part of row.segments; track $index) {
+              @if (part.href) {
+                <a [href]="part.href" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ part.text }}</a>
+              } @else {
+                <span [class]="part.tone ?? ''">{{ part.text }}</span>
+              }
+            }
+          </p>
+        }
+      }
+    </div>
+
+    <form class="input-row" (submit)="submit($event)">
+      <span class="prompt" aria-hidden="true">$</span>
+      <input
+        #input
+        type="text"
+        name="command"
+        aria-label="Type a terminal command, for example help"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        (keydown)="onKeydown($event)"
+      />
+    </form>
+  </div>
+
+  <div class="quick" aria-label="Quick commands">
+    @for (command of quickCommands; track command) {
+      <button type="button" (click)="$event.stopPropagation(); runQuick(command)">{{ command }}</button>
+    }
+  </div>
+</div>

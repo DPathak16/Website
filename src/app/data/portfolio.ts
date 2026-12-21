@@ -57,6 +57,8 @@ export interface SkillGroup {
 }
 
 export interface Experience {
+  /** Used for in-page anchors (#job-<id>). */
+  id: string;
   company: string;
   role: string;
   location: string;
@@ -65,9 +67,13 @@ export interface Experience {
   points: string[];
   stack: string[];
   projects?: string[];
+  /** Skill names (as in SKILL_GROUPS) this role used; drives the skill explorer. */
+  uses: string[];
 }
 
 export interface Project {
+  /** Used for in-page anchors (#project-<id>). */
+  id: string;
   name: string;
   company: string;
   period: string;
@@ -75,6 +81,8 @@ export interface Project {
   icon: IconName;
   description: string;
   tags: string[];
+  /** Skill names (as in SKILL_GROUPS) this project used; drives the skill explorer. */
+  uses: string[];
 }
 
 export interface Education {
@@ -89,16 +97,16 @@ export interface Education {
 
 export const PROFILE: Profile = {
   name: 'Daksh Pathak',
-  role: 'Full Stack Developer',
+  role: 'Software Engineer',
   tagline:
-    'I build fast, scalable and accessible web applications with Angular, React and Node.js, from the first wireframe to production.',
+    'I build fast, secure and accessible web applications with TypeScript, Angular and React, from the first wireframe to production release.',
   location: 'Kitchener, ON, Canada',
   email: 'dakshds2616@gmail.com',
-  resumeUrl: '/files/Daksh_Pathak.pdf',
+  resumeUrl: '/files/Daksh_Pathak_Resume.pdf',
   portrait: '/profiles/daksh-headshot.jpg',
   summary: [
-    'I’m a results-driven full stack developer with 4+ years of experience building scalable web applications with Angular (14–19), React, Node.js and GraphQL.',
-    'I design intuitive, mobile-first interfaces, integrate RESTful and GraphQL APIs, and keep apps fast through lazy loading and solid state management. I’ve worked in Agile/Scrum teams across Canada and India, and I enjoy mentoring developers and owning high-quality deliverables in fast-paced environments.',
+    'I’m a software engineer with 5+ years of experience delivering enterprise web applications, data-driven dashboards and business workflows with TypeScript, Angular, React and Next.js.',
+    'I own frontend features from implementation through production release, including unit and integration testing, troubleshooting and post-release fixes. I integrate REST and GraphQL APIs, build secure and accessible interfaces, and independently migrated two large Angular applications from version 13 to 15.',
   ],
 };
 
@@ -109,7 +117,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const STATS: Stat[] = [
-  { value: '4+', label: 'Years building for the web' },
+  { value: '5+', label: 'Years building for the web' },
   { value: '8', label: 'Production apps delivered' },
   { value: '3', label: 'Companies, 2 countries' },
   { value: '14–19', label: 'Angular versions shipped' },
@@ -119,32 +127,32 @@ export const HIGHLIGHTS: Highlight[] = [
   {
     icon: 'layers',
     title: 'Component architecture',
-    text: 'Reusable, component-driven apps with lazy loading and clean state management.',
+    text: 'Reusable Angular and TypeScript components with NgRx, RxJS, Signals and lazy-loaded routes.',
   },
   {
     icon: 'plug',
     title: 'API integration',
-    text: 'REST and GraphQL data wired into role-based dashboards and dynamic layouts.',
+    text: 'REST and GraphQL data wired into role-based dashboards, forms and booking workflows.',
   },
   {
-    icon: 'palette',
-    title: 'UI/UX ownership',
-    text: 'Mobile-first interfaces, taken from wireframe to high-fidelity design.',
+    icon: 'shield',
+    title: 'Secure access',
+    text: 'JWT, OAuth 2.0 and role-based access, enforced with route guards and HTTP interceptors.',
   },
   {
     icon: 'zap',
-    title: 'Performance',
-    text: 'Fast, responsive experiences that work across Chrome, Firefox and Edge.',
+    title: 'Performance & accessibility',
+    text: 'Code splitting and lazy loading, plus semantic HTML, ARIA and keyboard navigation.',
+  },
+  {
+    icon: 'check',
+    title: 'Testing & releases',
+    text: 'Unit and integration tests with Jasmine, Karma and Jest, and ownership through production release.',
   },
   {
     icon: 'refresh',
-    title: 'Agile delivery',
-    text: 'Sprint planning, ceremonies and cross-functional collaboration.',
-  },
-  {
-    icon: 'users',
-    title: 'Mentoring',
-    text: 'Coached junior developers, set Git standards and led code reviews.',
+    title: 'Angular upgrades',
+    text: 'Independently migrated two large Angular applications from version 13 to 15.',
   },
 ];
 
@@ -152,20 +160,20 @@ export const SERVICES: Service[] = [
   {
     icon: 'layout',
     title: 'Frontend Development',
-    text: 'High-performance, accessible interfaces built with Angular, React and TypeScript, backed by design systems and component-driven development.',
-    points: ['Angular 14–19 & React', 'Responsive, pixel-perfect UI', 'Design systems & reusable components'],
+    text: 'High-performance interfaces in Angular, React and Next.js with TypeScript, built from reusable components with clean state management.',
+    points: ['Angular 14–19, React & Next.js', 'NgRx, RxJS & Signals', 'Reusable component design'],
   },
   {
-    icon: 'server',
-    title: 'Backend Development',
-    text: 'Secure, maintainable backends with Node.js and Express, exposing clean REST and GraphQL APIs that frontends love to consume.',
-    points: ['Node.js & Express', 'REST & GraphQL API design', 'MongoDB & MySQL data modeling'],
+    icon: 'plug',
+    title: 'API Integration & Security',
+    text: 'REST and GraphQL data wired into dashboards, forms and workflows, with secure sign-in and role-based access to sensitive information.',
+    points: ['REST & GraphQL integration', 'JWT, OAuth 2.0 & role-based access', 'Route guards & HTTP interceptors'],
   },
   {
-    icon: 'cloud',
-    title: 'Hosting & Deployment',
-    text: 'Reliable delivery on AWS, Firebase and Netlify, with version-controlled, automated deployments and production monitoring.',
-    points: ['AWS, Firebase & Netlify', 'CI/CD pipelines', 'Monitoring & performance'],
+    icon: 'zap',
+    title: 'Quality & Performance',
+    text: 'Fast, accessible and well-tested releases, from lazy-loaded routes to automated tests and post-release fixes.',
+    points: ['Jasmine, Karma & Jest', 'Lazy loading & code splitting', 'WCAG, semantic HTML & ARIA'],
   },
 ];
 
@@ -184,21 +192,30 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Bootstrap', level: 4 },
       { name: 'PrimeNG', level: 3 },
     ],
-    alsoUsed: ['SCSS', 'Angular Material', 'Next.js', 'Moment.js', 'Underscore.js'],
+    alsoUsed: ['Next.js', 'RxJS', 'NgRx', 'Signals', 'Reactive Forms', 'SCSS', 'Tailwind CSS', 'Angular Material'],
   },
   {
-    id: 'backend',
-    icon: 'server',
-    title: 'Backend & Data',
+    id: 'integration',
+    icon: 'plug',
+    title: 'APIs, Security & Testing',
     skills: [
-      { name: 'Node.js', level: 4 },
-      { name: 'MongoDB', level: 4 },
-      { name: 'MySQL', level: 4 },
-      { name: 'Firebase', level: 4 },
       { name: 'RESTful APIs', level: 3 },
       { name: 'GraphQL', level: 3 },
     ],
-    alsoUsed: ['Express', 'JSON APIs', '.NET', 'ASP.NET MVC'],
+    alsoUsed: [
+      'JSON',
+      'JWT',
+      'OAuth 2.0',
+      'Role-based access',
+      'Jasmine',
+      'Karma',
+      'Jest',
+      'WCAG & ARIA',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'SQL & PostgreSQL',
+    ],
   },
   {
     id: 'tools',
@@ -213,133 +230,156 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Bitbucket', level: 3 },
       { name: 'JIRA', level: 3 },
     ],
-    alsoUsed: ['GitLab', 'VS Code', 'Figma', 'AWS'],
+    alsoUsed: ['GitLab', 'Azure DevOps', 'CI/CD', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'GitHub Copilot', 'ChatGPT', 'Claude'],
   },
 ];
 
 export const PRACTICES: string[] = [
   'Agile / Scrum',
-  'Component reusability',
-  'Lazy loading',
-  'State management',
-  'UI/UX design',
-  'Code reviews',
+  'Code reviews & mentoring',
+  'Unit & integration testing',
+  'Lazy loading & code splitting',
+  'Accessibility (WCAG)',
   'Cross-browser compatibility',
-  'Mobile-first design',
+  'Production releases',
+  'AI-assisted development',
 ];
 
 export const EXPERIENCE: Experience[] = [
   {
+    id: 'nova-tech',
     company: 'Nova Tech',
-    role: 'Angular Developer / Front-End Engineer',
+    role: 'Senior Software Engineer (Frontend / Full-Stack)',
     location: 'Kitchener, ON, Canada',
     period: 'Nov 2023 – Present',
     current: true,
     points: [
-      'Spearheaded responsive, scalable Angular applications for internal scheduling and service management platforms.',
-      'Designed robust frontend modules with Angular 15+, TypeScript, SCSS and a component-driven architecture.',
-      'Led role-based dashboards and dynamic UI layouts powered by REST and GraphQL data.',
-      'Contributed to cloud-native development with AWS integration and close backend collaboration.',
-      'Supported product iteration through Agile ceremonies and cross-functional planning.',
+      'Turn requirements, wireframes and UI/UX designs into reusable Angular and TypeScript components and interactive forms for enterprise management, service booking and scheduling apps.',
+      'Integrate REST and GraphQL APIs, using RxJS, NgRx and Reactive Forms for asynchronous data, application state and validated data entry.',
+      'Implement secure authentication and authorization with JWT, OAuth 2.0, role-based access, route guards and HTTP interceptors.',
+      'Optimize performance with lazy-loaded routes and code splitting, and build accessible interfaces with semantic HTML, ARIA and keyboard navigation.',
+      'Own features from implementation and testing through production release; review pull requests and mentor junior developers.',
     ],
-    stack: ['Angular 15+', 'TypeScript', 'SCSS', 'REST', 'GraphQL', 'AWS'],
-    projects: ['Drive Test Booking System', 'EMS', 'Service Booking Platform'],
+    stack: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'GraphQL', 'REST', 'JWT / OAuth 2.0'],
+    uses: ['Angular', 'TypeScript', 'RESTful APIs', 'GraphQL'],
+    projects: ['Enterprise Management System', 'Drive Test Booking System', 'Service Booking Platform'],
   },
   {
-    company: 'SRKAY Consulting Group (SCIKEY)',
+    id: 'srkay',
+    company: 'SRKAY Consulting Group',
     role: 'Senior Software Engineer (Frontend)',
     location: 'Surat, India',
     period: 'Jan 2022 – Jul 2023',
     points: [
-      'Led the frontend of enterprise Angular applications for HR systems and NGO platforms.',
-      'Built reusable, responsive components with Angular 14–15, TypeScript, HTML5 and CSS3.',
-      'Owned UI/UX from wireframes to high-fidelity designs, keeping every screen on brand.',
-      'Integrated REST APIs for leave management, 360° feedback and recruitment workflows.',
-      'Mentored junior developers, enforced Git standards and ran regular code reviews.',
+      'Developed and maintained enterprise Angular and TypeScript applications for HR and recruitment teams, integrating REST APIs with reusable components and data-entry workflows.',
+      'Turned designs into responsive, accessible interfaces and verified them on desktop and mobile across Chrome, Firefox, Safari and Edge.',
+      'Wrote automated unit tests with Jasmine, Karma and Jest, and worked with QA, backend developers and designers to validate fixes and improve release quality.',
+      'Sped up rendering and feature loading with lazy loading, resolved frontend and API defects, and reviewed pull requests in Agile delivery.',
     ],
-    stack: ['Angular 14–15', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'REST'],
-    projects: ['HCIS', 'SRKKF Portal', 'Sphere', 'HiRest', 'SantokBaa Awards'],
+    stack: ['Angular', 'TypeScript', 'REST', 'Jasmine', 'Karma', 'Jest'],
+    uses: ['Angular', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'RESTful APIs', 'Git & GitHub'],
+    projects: ['SRK Knowledge Foundation', 'Sphere', 'HCIS', 'HiRest', 'SantokBaa Awards'],
   },
   {
+    id: 'zujo-tech',
     company: 'Zujo Tech',
     role: 'Junior Frontend Developer',
     location: 'Surat, India',
     period: 'Mar 2019 – Dec 2021',
     points: [
-      'Developed and styled responsive UI components with HTML5, CSS3 and JavaScript.',
-      'Turned Figma designs and wireframes into cross-browser form layouts.',
-      'Worked with QA and design to keep the frontend aligned with UI specifications.',
-      'Resolved layout and styling bugs across Chrome, Firefox and Edge.',
+      'Built responsive web interfaces with JavaScript, HTML5 and CSS3, and contributed to Angular components and REST API integrations.',
+      'Investigated UI defects and improved accessibility and cross-browser compatibility, keeping layouts consistent across screen sizes.',
+      'Worked with teammates to implement, test and maintain production features.',
     ],
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Figma', 'Photoshop'],
+    stack: ['JavaScript', 'HTML5', 'CSS3', 'Angular', 'REST'],
+    uses: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Angular', 'RESTful APIs', 'Chrome DevTools'],
   },
 ];
 
 export const PROJECTS: Project[] = [
   {
+    id: 'ems',
+    name: 'Enterprise Management System',
+    company: 'Nova Tech',
+    period: '2023 – Now',
+    category: 'Enterprise dashboards',
+    icon: 'briefcase',
+    description:
+      'Secure, role-based dashboards for employee and business data, with GraphQL services presenting SQL-backed information for enterprise reporting.',
+    tags: ['Angular', 'GraphQL', 'Role-based access'],
+    uses: ['Angular', 'TypeScript', 'GraphQL'],
+  },
+  {
+    id: 'drive-test',
     name: 'Drive Test Booking System',
     company: 'Nova Tech',
     period: '2023 – Now',
     category: 'Booking portal',
     icon: 'calendar',
-    description: 'Online booking portal with real-time slot management and a full set of admin tools.',
+    description:
+      'Appointment booking and scheduling with real-time slot availability, responsive booking screens, secure sign-in and backend integration.',
     tags: ['Angular', 'TypeScript', 'REST'],
+    uses: ['Angular', 'TypeScript', 'RESTful APIs'],
   },
   {
+    id: 'service-booking',
     name: 'Service Booking Platform',
     company: 'Nova Tech',
     period: '2023 – Now',
     category: 'Multi-role app',
     icon: 'layout',
-    description: 'Multi-role booking application with dedicated user and admin dashboards.',
-    tags: ['Angular', 'GraphQL', 'Role-based UI'],
+    description:
+      'Customer-facing and admin interfaces for a multi-role service booking platform, built from reusable components and role-specific workflows.',
+    tags: ['Angular', 'TypeScript', 'Role-based UI'],
+    uses: ['Angular', 'TypeScript'],
   },
   {
-    name: 'EMS',
-    company: 'Nova Tech',
-    period: '2023 – Now',
-    category: 'Enterprise module',
-    icon: 'briefcase',
-    description: 'Enterprise module to manage employee roles, performance and records.',
-    tags: ['Angular', 'TypeScript', 'SCSS'],
-  },
-  {
-    name: 'HCIS',
+    id: 'srkkf',
+    name: 'SRK Knowledge Foundation',
     company: 'SRKAY Consulting',
     period: '2022 – 2023',
-    category: 'HR platform',
-    icon: 'users',
-    description: 'Full-featured HR platform with leave, survey and performance modules.',
-    tags: ['Angular', 'REST APIs', 'Enterprise'],
+    category: 'Nonprofit website',
+    icon: 'heart',
+    description:
+      'Responsive, content-rich public website for the foundation’s nonprofit health and education initiatives, built to be accessible.',
+    tags: ['Angular', 'Responsive', 'Accessibility'],
+    uses: ['Angular', 'HTML5', 'CSS3'],
   },
   {
+    id: 'sphere',
     name: 'Sphere',
     company: 'SRKAY Consulting',
     period: '2022 – 2023',
     category: '360° feedback',
     icon: 'chart',
-    description: '360° employee feedback system with dynamic UI components and chart visualizations.',
-    tags: ['Angular', 'Charts', 'Dynamic forms'],
+    description: 'Interactive employee feedback dashboards and data visualizations for feedback collection and reporting.',
+    tags: ['Angular', 'Dashboards', 'Charts'],
+    uses: ['Angular', 'TypeScript'],
   },
   {
+    id: 'hcis',
+    name: 'HCIS',
+    company: 'SRKAY Consulting',
+    period: '2022 – 2023',
+    category: 'HR platform',
+    icon: 'users',
+    description: 'HR modules for leave tracking, performance reviews and employee surveys, built from reusable components.',
+    tags: ['Angular', 'REST APIs', 'Enterprise'],
+    uses: ['Angular', 'TypeScript', 'RESTful APIs'],
+  },
+  {
+    id: 'hirest',
     name: 'HiRest',
     company: 'SRKAY Consulting',
     period: '2022 – 2023',
     category: 'Recruitment',
     icon: 'search',
-    description: 'Recruitment platform with job listings, applications and candidate tracking.',
+    description: 'Candidate tracking and recruitment screens connected to SQL-backed data through REST APIs.',
     tags: ['Angular', 'TypeScript', 'REST'],
+    uses: ['Angular', 'TypeScript', 'RESTful APIs'],
   },
   {
-    name: 'SRKKF Portal',
-    company: 'SRKAY Consulting',
-    period: '2022 – 2023',
-    category: 'NGO website',
-    icon: 'heart',
-    description: 'Responsive NGO website promoting health and education initiatives.',
-    tags: ['Angular', 'Responsive', 'Content'],
-  },
-  {
+    id: 'santokbaa',
     name: 'SantokBaa Awards',
     company: 'SRKAY Consulting',
     period: '2022 – 2023',
@@ -347,8 +387,10 @@ export const PROJECTS: Project[] = [
     icon: 'award',
     description: 'Multimedia site honoring global humanitarian leaders, with rich content and branding.',
     tags: ['Angular', 'Branding', 'Media'],
+    uses: ['Angular'],
   },
   {
+    id: 'portfolio',
     name: 'This portfolio',
     company: 'Personal',
     period: '2025 – Now',
@@ -357,6 +399,7 @@ export const PROJECTS: Project[] = [
     description:
       'The site you’re on: Angular 19 with build-time prerendering, signals, a hand-built design system, and light and dark themes.',
     tags: ['Angular 19', 'SSR', 'Signals'],
+    uses: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'Git & GitHub', 'npm'],
   },
 ];
 
@@ -379,9 +422,9 @@ export const EDUCATION: Education[] = [
   },
   {
     credential: 'Bachelor of Engineering',
-    field: 'Computer Science and Engineering',
+    field: 'Computer Engineering',
     institution: 'Gujarat Technological University',
-    location: 'Surat, Gujarat, India',
+    location: 'Surat, India',
     period: 'Apr 2018 – May 2022',
     description:
       'Four-year program covering the foundations of computer science: software development, algorithms, operating systems and networking.',

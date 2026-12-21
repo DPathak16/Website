@@ -2,11 +2,12 @@
   <div class="container">
     <div class="section-head" appReveal>
       <p class="eyebrow">Skills</p>
-      <h2 class="section-title">A toolkit sharpened over 4+ years of shipping.</h2>
+      <h2 class="section-title">A toolkit sharpened over 5+ years of shipping.</h2>
       <p class="section-lead">
-        Deepest in the Angular ecosystem, comfortable across the stack, and fluent in the tools teams rely on
-        every day.
+        Deepest in the Angular ecosystem, strong across TypeScript, React and API integration, and fluent in the
+        tools teams rely on every day.
       </p>
+      <p class="hint"><app-icon name="search" /> Click any skill with a number to see the roles and projects where I used it.</p>
     </div>
 
     <div class="groups">
@@ -19,14 +20,24 @@
 
           <ul class="skills">
             @for (skill of group.skills; track skill.name; let j = $index) {
-              <li class="skill">
-                <span class="name">{{ skill.name }}</span>
-                <span class="level">{{ label(skill.level) }}</span>
-                <span class="meter" role="img" [attr.aria-label]="skill.level + ' out of 5'">
-                  @for (n of segments; track n) {
-                    <i [class.on]="n <= skill.level" [style.--i]="j * 5 + n"></i>
-                  }
-                </span>
+              <li>
+                @if (focus.count(skill.name); as uses) {
+                  <button
+                    type="button"
+                    class="skill explorable"
+                    [class.selected]="focus.selected() === skill.name"
+                    [attr.aria-pressed]="focus.selected() === skill.name"
+                    [attr.title]="'Show where I used ' + skill.name"
+                    [attr.aria-label]="skill.name + ', ' + label(skill.level) + '. Show the ' + uses + ' roles and projects where I used it'"
+                    (click)="explore(skill.name)"
+                  >
+                    <ng-container *ngTemplateOutlet="body; context: { $implicit: skill, j: j, uses: uses }" />
+                  </button>
+                } @else {
+                  <div class="skill">
+                    <ng-container *ngTemplateOutlet="body; context: { $implicit: skill, j: j, uses: 0 }" />
+                  </div>
+                }
               </li>
             }
           </ul>
@@ -45,6 +56,8 @@
       }
     </div>
 
+    <app-skill-explorer />
+
     <div class="card practices" appReveal>
       <h3>How I work</h3>
       <div class="chips">
@@ -55,3 +68,18 @@
     </div>
   </div>
 </section>
+
+<ng-template #body let-skill let-j="j" let-uses="uses">
+  <span class="name">{{ skill.name }}</span>
+  <span class="level">
+    @if (uses) {
+      <span class="uses mono">{{ uses }} ↗</span>
+    }
+    {{ label(skill.level) }}
+  </span>
+  <span class="meter" role="img" [attr.aria-label]="skill.level + ' out of 5'">
+    @for (n of segments; track n) {
+      <i [class.on]="n <= skill.level" [style.--i]="j * 5 + n"></i>
+    }
+  </span>
+</ng-template>

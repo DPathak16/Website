@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PROJECTS } from '../../data/portfolio';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { SkillFocusService } from '../../shared/skill-focus.service';
+import { TiltDirective } from '../../shared/tilt.directive';
 
 const ALL = 'All';
 
 @Component({
   selector: 'app-projects',
-  imports: [IconComponent, RevealDirective],
+  imports: [IconComponent, RevealDirective, TiltDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,6 +17,7 @@ const ALL = 'All';
 export class ProjectsComponent {
   protected readonly filters = [ALL, ...new Set(PROJECTS.map((p) => p.company))];
   protected readonly selected = signal(ALL);
+  protected readonly focus = inject(SkillFocusService);
 
   protected readonly visible = computed(() => {
     const filter = this.selected();

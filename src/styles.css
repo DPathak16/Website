@@ -313,7 +313,7 @@ p {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   transition: border-color 0.3s ease, transform 0.35s var(--ease), box-shadow 0.35s ease,
-    background-color 0.3s ease;
+    background-color 0.3s ease, opacity 0.35s ease, filter 0.35s ease;
 }
 
 .card-hover:hover {
@@ -369,16 +369,88 @@ p {
 /* ==========================================================================
    Scroll reveal (classes are added by RevealDirective in the browser only)
    ========================================================================== */
+/* Uses the standalone `translate` property so it never fights a card's tilt `transform`. */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  translate: 0 24px;
+  transition: opacity 0.8s var(--ease), translate 0.8s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  translate: none;
+}
+
+.reveal.is-visible.card {
+  transition: opacity 0.8s var(--ease) var(--reveal-delay, 0ms), translate 0.8s var(--ease) var(--reveal-delay, 0ms),
+    border-color 0.3s ease, transform 0.35s var(--ease), box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+/* ==========================================================================
+   Card tilt + spotlight (TiltDirective sets --rx/--ry/--mx/--my)
+   ========================================================================== */
+.card.tilting {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  transition-duration: 0.3s, 0.12s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .tilt:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Skill explorer highlight states, and the flash used when jumping to an item
+   ========================================================================== */
+.is-dimmed,
+.reveal.is-visible.is-dimmed {
+  opacity: 0.3;
+  filter: saturate(0.2);
+}
+
+.card.is-match {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.flash {
+  animation: flash 1.6s var(--ease);
+}
+
+@keyframes flash {
+  0%,
+  45% {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 10px var(--accent-soft);
+  }
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

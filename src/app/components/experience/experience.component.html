@@ -7,7 +7,12 @@
 
     <ol class="timeline">
       @for (job of jobs; track job.company) {
-        <li class="item" appReveal>
+        <li
+          class="item"
+          [id]="'job-' + job.id"
+          [class.is-dimmed]="focus.dims(job.uses)"
+          appReveal
+        >
           <div class="meta">
             <p class="period mono">{{ job.period }}</p>
             <p class="location"><app-icon name="pin" /> {{ job.location }}</p>
@@ -18,7 +23,7 @@
 
           <span class="marker" [class.current]="job.current" aria-hidden="true"></span>
 
-          <article class="card body">
+          <article class="card body" [class.is-match]="focus.matches(job.uses)">
             <h3>{{ job.role }}</h3>
             <p class="company">{{ job.company }}</p>
 

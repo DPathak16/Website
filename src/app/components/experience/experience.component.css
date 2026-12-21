@@ -5,6 +5,8 @@
 }
 
 .item {
+  /* Keeps the scroll-reveal slide (translate) alongside the skill-explorer dimming. */
+  transition: opacity 0.5s ease, translate 0.8s var(--ease), filter 0.35s ease;
   display: grid;
   grid-template-columns: 13rem 2.5rem minmax(0, 1fr);
   align-items: start;

@@ -1,0 +1,84 @@
+<div #panel id="skill-explorer" class="card panel" aria-live="polite">
+  @if (focus.usage(); as usage) {
+    <div class="head">
+      <div>
+        <p class="kicker mono">Skill explorer</p>
+        <h3>
+          {{ usage.skill.name }}
+          <span class="chip chip-accent">{{ level(usage.skill.level) }}</span>
+        </h3>
+        <p class="summary">
+          Used in {{ plural(usage.roles.length, 'role') }} and {{ plural(usage.projects.length, 'project') }}.
+          Matching cards are highlighted further down the page.
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="focus.clear()">
+        <app-icon name="close" />
+        Clear
+      </button>
+    </div>
+
+    <div class="cols">
+      @if (usage.roles.length) {
+        <div>
+          <p class="label mono">Roles</p>
+          <ul>
+            @for (job of usage.roles; track job.id) {
+              <li>
+                <button type="button" class="hit" (click)="jump('job-' + job.id)">
+                  <span class="name">{{ job.role }}</span>
+                  <span class="meta">{{ job.company }} · {{ job.period }}</span>
+                  <app-icon name="arrow-right" class="arrow" />
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+      @if (usage.projects.length) {
+        <div>
+          <p class="label mono">Projects</p>
+          <ul>
+            @for (project of usage.projects; track project.id) {
+              <li>
+                <button type="button" class="hit" (click)="jump('project-' + project.id)">
+                  <span class="name">{{ project.name }}</span>
+                  <span class="meta">{{ project.category }} · {{ project.company }}</span>
+                  <app-icon name="arrow-right" class="arrow" />
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <span class="icon-tile"><app-icon name="search" /></span>
+      <div>
+        <h3>Explore by skill</h3>
+        <p class="summary">Pick a skill to see every role and project where I used it.</p>
+        <div class="picks">
+          @for (item of focus.explorable; track item.skill.name) {
+            <button type="button" class="pick" (click)="focus.select(item.skill.name)">
+              {{ item.skill.name }}
+              <span class="mono">{{ item.roles.length + item.projects.length }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+@if (focus.usage(); as usage) {
+  <div class="pill" [class.hidden]="panelInView()">
+    <button type="button" class="pill-label" (click)="backToExplorer()">
+      Highlighting <strong>{{ usage.skill.name }}</strong>
+      <span class="mono">{{ usage.roles.length + usage.projects.length }}</span>
+    </button>
+    <button type="button" class="pill-close" (click)="focus.clear()" aria-label="Stop highlighting">
+      <app-icon name="close" />
+    </button>
+  </div>
+}

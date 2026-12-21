@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AboutComponent } from './components/about/about.component';
+import { CommandPaletteComponent } from './components/command-palette/command-palette.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { EducationComponent } from './components/education/education.component';
 import { ExperienceComponent } from './components/experience/experience.component';
@@ -23,6 +24,7 @@ import { SkillsComponent } from './components/skills/skills.component';
     EducationComponent,
     ContactComponent,
     FooterComponent,
+    CommandPaletteComponent,
   ],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

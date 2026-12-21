@@ -19,6 +19,17 @@
     <div class="actions">
       <button
         type="button"
+        class="icon-btn search-btn"
+        (click)="closeMenu(); palette.open()"
+        aria-label="Open command menu"
+        aria-keyshortcuts="Meta+K Control+K"
+        [attr.title]="'Search (' + shortcut() + ')'"
+      >
+        <app-icon name="search" />
+        <kbd class="shortcut" aria-hidden="true">{{ shortcut() }}</kbd>
+      </button>
+      <button
+        type="button"
         class="icon-btn theme-toggle"
         (click)="theme.toggle()"
         [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"

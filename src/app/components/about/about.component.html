@@ -8,14 +8,14 @@
       }
       <ul class="facts">
         <li><app-icon name="pin" /> {{ profile.location }}</li>
-        <li><app-icon name="briefcase" /> Angular Developer at Nova Tech</li>
+        <li><app-icon name="briefcase" /> Senior Software Engineer at Nova Tech</li>
         <li><app-icon name="cap" /> Web Development, Conestoga College</li>
       </ul>
     </div>
 
     <ul class="highlights">
       @for (item of highlights; track item.title; let i = $index) {
-        <li class="card card-hover highlight" appReveal [revealDelay]="(i % 2) * 90">
+        <li class="card card-hover highlight" appReveal appTilt [revealDelay]="(i % 2) * 90">
           <span class="icon-tile"><app-icon [name]="item.icon" /></span>
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>

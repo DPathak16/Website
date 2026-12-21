@@ -134,3 +134,25 @@
     margin-top: 1rem;
   }
 }
+
+.search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.shortcut {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .search-btn {
+    width: auto;
+    padding-inline: 0.75rem 0.55rem;
+  }
+
+  .shortcut {
+    display: inline;
+  }
+}

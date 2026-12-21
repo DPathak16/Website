@@ -7,7 +7,7 @@
 
     <ul class="grid">
       @for (item of education; track item.institution; let i = $index) {
-        <li class="card card-hover entry" appReveal [revealDelay]="i * 110">
+        <li class="card card-hover entry" appReveal appTilt [revealDelay]="i * 110">
           <div class="top">
             <span class="icon-tile"><app-icon name="cap" /></span>
             <span class="period mono">{{ item.period }}</span>

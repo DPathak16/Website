@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
 import { NAV_LINKS, PROFILE } from '../../data/portfolio';
+import { CommandPaletteService } from '../../shared/command-palette.service';
 import { IconComponent } from '../../shared/icon.component';
 import { ThemeService } from '../../shared/theme.service';
 
@@ -17,15 +18,21 @@ import { ThemeService } from '../../shared/theme.service';
 })
 export class NavbarComponent {
   protected readonly theme = inject(ThemeService);
+  protected readonly palette = inject(CommandPaletteService);
   protected readonly links = NAV_LINKS;
   protected readonly resumeUrl = PROFILE.resumeUrl;
 
   protected readonly scrolled = signal(false);
   protected readonly menuOpen = signal(false);
   protected readonly active = signal('');
+  /** Shown as ⌘K on Apple devices and Ctrl K elsewhere; set after hydration so the server markup matches. */
+  protected readonly shortcut = signal('⌘K');
 
   constructor() {
-    afterNextRender(() => this.onScroll());
+    afterNextRender(() => {
+      this.onScroll();
+      if (!/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) this.shortcut.set('Ctrl K');
+    });
   }
 
   protected onScroll(): void {
