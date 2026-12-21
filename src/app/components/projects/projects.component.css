@@ -111,3 +111,19 @@ h3 {
     border-radius: var(--radius);
   }
 }
+
+@media (max-width: 540px) {
+  .filters {
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .filter {
+    border: 1px solid var(--border);
+  }
+
+  .filter.active {
+    border-color: transparent;
+  }
+}

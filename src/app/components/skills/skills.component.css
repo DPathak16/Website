@@ -138,6 +138,18 @@ h3 {
   }
 }
 
+@media (min-width: 701px) and (max-width: 1000px) {
+  .group:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .group:last-child .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+
 @media (max-width: 700px) {
   .groups {
     grid-template-columns: 1fr;
