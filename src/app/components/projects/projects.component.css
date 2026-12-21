@@ -34,8 +34,8 @@
 }
 
 .filter.active {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--fill);
+  color: var(--fill-ink);
 }
 
 .filter span {

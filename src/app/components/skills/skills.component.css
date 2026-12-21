@@ -93,7 +93,7 @@ h3 {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--accent);
+  background: var(--meter);
   transform-origin: left;
 }
 

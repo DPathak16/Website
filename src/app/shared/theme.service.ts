@@ -27,7 +27,7 @@ export class ThemeService {
     this.doc.documentElement.setAttribute('data-theme', next);
     this.doc
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', next === 'dark' ? '#0b0b0d' : '#f8f6f2');
+      ?.setAttribute('content', next === 'dark' ? '#0b0b0d' : '#f7f5f1');
     try {
       localStorage.setItem('theme', next);
     } catch {

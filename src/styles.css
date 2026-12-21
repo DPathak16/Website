@@ -17,6 +17,11 @@
   --accent-ink: #1b130b;
   --accent-soft: rgba(216, 180, 140, 0.12);
   --accent-glow: rgba(216, 180, 140, 0.22);
+  --fill: var(--accent);
+  --fill-hover: var(--accent-strong);
+  --fill-ink: var(--accent-ink);
+  --fill-glow: var(--accent-glow);
+  --meter: var(--accent);
   --success: #63d297;
   --grid-line: rgba(255, 255, 255, 0.035);
   --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
@@ -37,23 +42,28 @@
 }
 
 [data-theme='light'] {
-  --bg: #f8f6f2;
+  --bg: #f7f5f1;
   --bg-elev: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f1ede6;
-  --border: rgba(28, 20, 12, 0.09);
-  --border-strong: rgba(28, 20, 12, 0.18);
-  --text: #1a1612;
-  --text-muted: #5c554d;
-  --text-subtle: #857d74;
-  --accent: #94663c;
-  --accent-strong: #774f2c;
+  --surface-2: #f0ece6;
+  --border: rgba(28, 22, 16, 0.09);
+  --border-strong: rgba(28, 22, 16, 0.18);
+  --text: #1a1714;
+  --text-muted: #58524b;
+  --text-subtle: #7d766d;
+  --accent: #86683f;
+  --accent-strong: #6c5232;
   --accent-ink: #fffaf3;
-  --accent-soft: rgba(148, 102, 60, 0.1);
-  --accent-glow: rgba(196, 150, 104, 0.25);
+  --accent-soft: rgba(134, 104, 63, 0.1);
+  --accent-glow: rgba(201, 168, 120, 0.28);
+  --fill: #1a1714;
+  --fill-hover: #35302a;
+  --fill-ink: #faf7f2;
+  --fill-glow: rgba(26, 23, 20, 0.25);
+  --meter: #c4a173;
   --success: #1f9d5c;
   --grid-line: rgba(28, 20, 12, 0.045);
-  --shadow: 0 24px 60px -30px rgba(70, 45, 20, 0.28);
+  --shadow: 0 24px 60px -30px rgba(40, 30, 20, 0.22);
 
   color-scheme: light;
 }
@@ -216,8 +226,8 @@ p {
   z-index: 100;
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--fill);
+  color: var(--fill-ink);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform 0.2s var(--ease);
@@ -256,14 +266,14 @@ p {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 10px 30px -12px var(--accent-glow);
+  background: var(--fill);
+  color: var(--fill-ink);
+  box-shadow: 0 10px 30px -12px var(--fill-glow);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  box-shadow: 0 16px 40px -14px var(--accent-glow);
+  background: var(--fill-hover);
+  box-shadow: 0 16px 40px -14px var(--fill-glow);
 }
 
 .btn-ghost {
