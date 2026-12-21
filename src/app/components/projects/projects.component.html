@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <ul class="grid">
+    <ul class="grid carousel" [appCarousel]="selected()" #row="carousel">
       @for (project of visible(); track project.name; let i = $index) {
         <li
           class="card card-hover project"
@@ -54,5 +54,19 @@
         </li>
       }
     </ul>
+
+    <div class="pager">
+      <div class="dots">
+        @for (project of visible(); track project.name; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Show ' + project.name"
+            [attr.aria-current]="row.index() === i"
+            (click)="row.go(i)"
+          ></button>
+        }
+      </div>
+      <span class="count mono" aria-hidden="true">{{ row.index() + 1 }} / {{ visible().length }}</span>
+    </div>
   </div>
 </section>

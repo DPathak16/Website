@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
+import { Subject } from 'rxjs';
 import { PROFILE } from '../data/portfolio';
+import { slideOffset } from './carousel.directive';
 import { ThemeService } from './theme.service';
 
 /**
@@ -12,10 +14,21 @@ export class SiteActions {
   private readonly doc = inject(DOCUMENT);
   private readonly theme = inject(ThemeService);
 
+  /** Emits just before a jump to a section, so overlays such as the terminal sheet can close first. */
+  readonly navigating = new Subject<void>();
+
   /** Scrolls to an element by id and briefly highlights it. Returns false if it isn't on the page. */
   scrollTo(id: string, flash = false): boolean {
     const el = this.doc.getElementById(id);
     if (!el) return false;
+    this.navigating.next();
+    // On phones, cards sit in swipeable rows: bring the card's slide into view sideways too.
+    const track = el.closest<HTMLElement>('[data-carousel]');
+    if (track && track.scrollWidth > track.clientWidth) {
+      let slide = el;
+      while (slide.parentElement && slide.parentElement !== track) slide = slide.parentElement;
+      track.scrollTo({ left: slideOffset(track, slide) });
+    }
     // Use layout offsets rather than scrollIntoView: cards that haven't scroll-revealed yet are
     // still translated 24px down, which would make the page stop short and tuck them under the nav.
     let top = 0;

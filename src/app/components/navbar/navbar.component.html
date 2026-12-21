@@ -66,3 +66,17 @@
     </div>
   </nav>
 </header>
+
+<nav class="tabbar" aria-label="Sections">
+  @for (tab of tabs; track tab.id) {
+    <a
+      class="tab"
+      [href]="'#' + tab.id"
+      [class.active]="activeTab() === tab.id"
+      [attr.aria-current]="activeTab() === tab.id ? 'location' : null"
+    >
+      <app-icon [name]="tab.icon" />
+      <span>{{ tab.label }}</span>
+    </a>
+  }
+</nav>

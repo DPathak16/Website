@@ -24,7 +24,7 @@
         </a>
         <a [href]="profile.resumeUrl" class="btn btn-ghost" target="_blank" rel="noopener">
           <app-icon name="download" />
-          Download résumé
+          <span class="long">Download résumé</span><span class="short">Résumé</span>
         </a>
       </div>
 
@@ -43,6 +43,11 @@
           </li>
         }
       </ul>
+
+      <button type="button" class="btn btn-ghost btn-sm terminal-btn" (click)="openTerminal()" aria-haspopup="dialog">
+        <app-icon name="terminal" />
+        Open the terminal
+      </button>
     </div>
 
     <div class="visual">
@@ -70,4 +75,19 @@
       }
     </dl>
   </div>
+
+  <dialog #sheet class="sheet" aria-labelledby="sheet-title" (click)="onSheetClick($event)">
+    <div class="sheet-panel">
+      <span class="grabber" aria-hidden="true"></span>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Terminal</h2>
+        <button type="button" class="icon-btn" aria-label="Close the terminal" (click)="closeTerminal()">
+          <app-icon name="close" />
+        </button>
+      </div>
+      @if (sheetUsed()) {
+        <app-terminal class="sheet-terminal" />
+      }
+    </div>
+  </dialog>
 </section>

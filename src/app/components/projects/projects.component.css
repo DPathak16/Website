@@ -127,3 +127,11 @@ h3 {
     border-color: transparent;
   }
 }
+
+/* Phones: projects become a swipeable row (see .carousel in styles.css). */
+@media (max-width: 700px) {
+  .grid {
+    display: flex;
+    gap: 0.85rem;
+  }
+}

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PROJECTS } from '../../data/portfolio';
+import { CarouselDirective } from '../../shared/carousel.directive';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { SkillFocusService } from '../../shared/skill-focus.service';
@@ -9,7 +10,7 @@ const ALL = 'All';
 
 @Component({
   selector: 'app-projects',
-  imports: [IconComponent, RevealDirective, TiltDirective],
+  imports: [CarouselDirective, IconComponent, RevealDirective, TiltDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

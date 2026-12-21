@@ -160,3 +160,39 @@ h3 {
     align-items: flex-start;
   }
 }
+
+.tabs {
+  display: none;
+}
+
+/* Phones: one skill group at a time, picked with tabs. */
+@media (max-width: 700px) {
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding: 0.55rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text-muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .tab.active {
+    background: var(--fill);
+    color: var(--fill-ink);
+  }
+
+  .group:not(.current) {
+    display: none;
+  }
+}

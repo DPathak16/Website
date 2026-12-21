@@ -7,12 +7,26 @@
         Deepest in the Angular ecosystem, strong across TypeScript, React and API integration, and fluent in the
         tools teams rely on every day.
       </p>
-      <p class="hint"><app-icon name="search" /> Click any skill with a number to see the roles and projects where I used it.</p>
+      <p class="hint"><app-icon name="search" /> Select any skill with a number to see the roles and projects where I used it.</p>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Skill groups">
+      @for (group of groups; track group.id) {
+        <button
+          type="button"
+          class="tab"
+          [class.active]="tab() === group.id"
+          [attr.aria-pressed]="tab() === group.id"
+          (click)="tab.set(group.id)"
+        >
+          {{ tabLabels[group.id] ?? group.title }}
+        </button>
+      }
     </div>
 
     <div class="groups">
       @for (group of groups; track group.id; let i = $index) {
-        <article class="card group" appReveal [revealDelay]="i * 110">
+        <article class="card group" [class.current]="tab() === group.id" appReveal [revealDelay]="i * 110">
           <header>
             <span class="icon-tile"><app-icon [name]="group.icon" /></span>
             <h3>{{ group.title }}</h3>

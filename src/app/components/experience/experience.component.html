@@ -5,12 +5,13 @@
       <h2 class="section-title">Building production apps for teams in Canada and India.</h2>
     </div>
 
-    <ol class="timeline">
+    <ol class="timeline carousel" appCarousel #row="carousel">
       @for (job of jobs; track job.company) {
         <li
           class="item"
           [id]="'job-' + job.id"
           [class.is-dimmed]="focus.dims(job.uses)"
+          [class.expanded]="expanded().has(job.id)"
           appReveal
         >
           <div class="meta">
@@ -27,11 +28,22 @@
             <h3>{{ job.role }}</h3>
             <p class="company">{{ job.company }}</p>
 
-            <ul class="points">
+            <ul class="points" [id]="'points-' + job.id">
               @for (point of job.points; track $index) {
-                <li>{{ point }}</li>
+                <li [class.extra]="$index >= preview">{{ point }}</li>
               }
             </ul>
+
+            <button
+              type="button"
+              class="more"
+              [attr.aria-expanded]="expanded().has(job.id)"
+              [attr.aria-controls]="'points-' + job.id"
+              (click)="toggle(job.id)"
+            >
+              {{ moreLabel(job) }}
+              <app-icon name="chevron-down" />
+            </button>
 
             @if (job.projects?.length) {
               <p class="projects">
@@ -49,5 +61,19 @@
         </li>
       }
     </ol>
+
+    <div class="pager">
+      <div class="dots">
+        @for (job of jobs; track job.company; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Show ' + job.role + ' at ' + job.company"
+            [attr.aria-current]="row.index() === i"
+            (click)="row.go(i)"
+          ></button>
+        }
+      </div>
+      <span class="count mono" aria-hidden="true">{{ row.index() + 1 }} / {{ jobs.length }}</span>
+    </div>
   </div>
 </section>

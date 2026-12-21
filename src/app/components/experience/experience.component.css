@@ -164,14 +164,43 @@ h3 {
   }
 }
 
-@media (max-width: 540px) {
+.more {
+  display: none;
+}
+
+/* Phones: jobs become a swipeable row of cards, each showing its first points until opened. */
+@media (max-width: 700px) {
+  .timeline {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
   .item {
-    grid-template-columns: 1rem minmax(0, 1fr);
-    column-gap: 0.75rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .item::before,
+  .marker {
+    display: none;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.85rem;
+    padding: 0 0.25rem 0.75rem;
+  }
+
+  .location,
+  .now {
+    margin-top: 0;
   }
 
   .body {
-    padding: 1.25rem 1.1rem;
+    padding: 1.25rem 1.15rem;
   }
 
   h3 {
@@ -180,5 +209,28 @@ h3 {
 
   .points li {
     padding-left: 1rem;
+  }
+
+  .item:not(.expanded) .extra,
+  .item:not(.expanded) .projects {
+    display: none;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: -0.4rem 0 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .more .icon {
+    transition: rotate 0.3s var(--ease);
+  }
+
+  .expanded .more .icon {
+    rotate: 180deg;
   }
 }

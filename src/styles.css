@@ -156,7 +156,7 @@ p {
   width: 100%;
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 .section {
@@ -475,4 +475,156 @@ kbd {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   Phones (≤700px): space for the bottom tab bar, swipeable rows and their pager
+   ========================================================================== */
+.pager {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .carousel {
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.75rem var(--gutter) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel > * {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Slides appear with their row rather than one by one as they're swiped in. */
+  .carousel > .reveal {
+    translate: none;
+    --reveal-delay: 0ms !important;
+  }
+
+  .carousel > .reveal:not(.is-visible):not(.is-dimmed) {
+    opacity: 1;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .dots button {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.75rem;
+  }
+
+  .dots button::after {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--border-strong);
+    transition: width 0.3s var(--ease), background-color 0.3s ease;
+  }
+
+  .dots button[aria-current='true']::after {
+    width: 1rem;
+    background: var(--accent);
+  }
+
+  .pager .count {
+    font-size: 0.8rem;
+    color: var(--text-subtle);
+  }
+}
+
+/* ==========================================================================
+   Bottom sheet (the phone terminal): a <dialog> that slides up from the bottom
+   ========================================================================== */
+.sheet {
+  width: 100%;
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.sheet::backdrop {
+  background: rgba(5, 5, 7, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.sheet[open] .sheet-panel {
+  animation: sheet-up 0.35s var(--ease);
+}
+
+.sheet-panel {
+  position: relative;
+  padding: 1.1rem var(--gutter) calc(1rem + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--border-strong);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--bg-elev);
+}
+
+.grabber {
+  position: absolute;
+  top: 0.45rem;
+  left: 50%;
+  width: 2.5rem;
+  height: 0.3rem;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.sheet-head h2 {
+  font-size: 1.05rem;
+}
+
+.sheet-terminal {
+  --terminal-height: min(42dvh, 20rem);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+}
+
+/* Keep the page still behind an open sheet. */
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
 }

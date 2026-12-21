@@ -9,9 +9,9 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(48rem 30rem at 78% 18%, var(--accent-glow), transparent 65%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 56px 56px;
+    radial-gradient(var(--glow, 48rem 30rem at 78% 18%), var(--accent-glow), transparent 65%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / var(--cell, 56px) var(--cell, 56px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / var(--cell, 56px) var(--cell, 56px);
   mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
 
@@ -210,3 +210,91 @@
   }
 }
 
+.terminal-btn,
+.short {
+  display: none;
+}
+
+/* Phones: a compact, centred profile card; the terminal opens in a sheet. */
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 5.75rem;
+  }
+
+  .hero-bg {
+    --glow: 26rem 20rem at 50% 14%;
+    --cell: 44px;
+  }
+
+  .hero-grid {
+    gap: 0;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .visual {
+    order: -1;
+    justify-self: center;
+    width: 9.5rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .visual .terminal {
+    display: none;
+  }
+
+  .title {
+    margin-top: 1.25rem;
+    font-size: clamp(2.4rem, 11.5vw, 2.9rem);
+  }
+
+  .slash {
+    display: none;
+  }
+
+  .role .muted {
+    display: block;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    margin-top: 1.75rem;
+  }
+
+  .cta .btn {
+    justify-content: center;
+    padding-inline: 0.75rem;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .terminal-btn {
+    display: inline-flex;
+    margin-top: 1.25rem;
+  }
+
+  .terminal-btn .icon {
+    color: var(--accent);
+  }
+
+  .stats {
+    margin-top: 3rem;
+  }
+}
