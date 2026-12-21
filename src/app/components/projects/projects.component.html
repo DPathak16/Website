@@ -48,8 +48,11 @@
             }
           </div>
           <p class="from">
-            <span>{{ project.company }}</span>
-            <span class="mono">{{ project.period }}</span>
+            <span>{{ project.company }} <span class="mono">· {{ project.period }}</span></span>
+            <a class="case-link" [routerLink]="['/projects', project.id]">
+              Case study<span class="sr-only">: {{ project.name }}</span>
+              <app-icon name="arrow-right" />
+            </a>
           </p>
         </li>
       }

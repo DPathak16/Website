@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PROJECTS } from '../../data/portfolio';
 import { CarouselDirective } from '../../shared/carousel.directive';
 import { IconComponent } from '../../shared/icon.component';
@@ -10,7 +11,7 @@ const ALL = 'All';
 
 @Component({
   selector: 'app-projects',
-  imports: [CarouselDirective, IconComponent, RevealDirective, TiltDirective],
+  imports: [RouterLink, CarouselDirective, IconComponent, RevealDirective, TiltDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

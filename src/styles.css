@@ -237,6 +237,11 @@ p {
   transform: none;
 }
 
+/* <main> takes focus from the skip link; it needs no ring of its own. */
+main:focus {
+  outline: none;
+}
+
 /* ==========================================================================
    Components
    ========================================================================== */

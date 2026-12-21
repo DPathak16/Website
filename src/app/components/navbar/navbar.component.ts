@@ -37,9 +37,10 @@ export class NavbarComponent {
   /** Shown as ⌘K on Apple devices and Ctrl K elsewhere; set after hydration so the server markup matches. */
   protected readonly shortcut = signal('⌘K');
 
-  /** The tab for the section being read: education counts as Work, and anything above Skills as Home. */
+  /** The tab for the section being read: education counts as Work, the game as Projects, and anything above Skills as Home. */
   protected readonly activeTab = computed(() => {
-    const id = this.active() === 'education' ? 'experience' : this.active();
+    const active = this.active();
+    const id = active === 'education' ? 'experience' : active === 'play' ? 'projects' : active;
     return this.tabs.some((tab) => tab.id === id) ? id : 'top';
   });
 
@@ -69,9 +70,9 @@ export class NavbarComponent {
     const page = document.documentElement;
     if (window.innerHeight + window.scrollY >= page.scrollHeight - 4) return this.links[this.links.length - 1].id;
     const line = window.innerHeight * 0.45;
-    for (const link of this.links) {
-      const rect = document.getElementById(link.id)?.getBoundingClientRect();
-      if (rect && rect.top <= line && rect.bottom > line) return link.id;
+    for (const id of [...this.links.map((link) => link.id), 'play']) {
+      const rect = document.getElementById(id)?.getBoundingClientRect();
+      if (rect && rect.top <= line && rect.bottom > line) return id;
     }
     return '';
   }

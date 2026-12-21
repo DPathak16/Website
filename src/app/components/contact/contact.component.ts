@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/
 import { PROFILE, SOCIAL_LINKS } from '../../data/portfolio';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { ContactFormComponent } from '../contact-form/contact-form.component';
 
 @Component({
   selector: 'app-contact',
-  imports: [IconComponent, RevealDirective],
+  imports: [IconComponent, RevealDirective, ContactFormComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

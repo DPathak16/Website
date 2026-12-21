@@ -1,0 +1,127 @@
+<!doctype html>
+<!--
+  Template for the link-preview image (public/og/daksh-pathak.jpg, 1200×630).
+  To regenerate it after changing this file, from the project folder run (Chrome or any Chromium browser):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --window-size=1200,630 --virtual-time-budget=6000 \
+      --screenshot="$PWD/og.png" "file://$PWD/scripts/og-image.html"
+    sips -s format jpeg -s formatOptions 86 og.png --out public/og/daksh-pathak.jpg && rm og.png
+  (sips is macOS's built-in image tool.) Give the new file a new name if the old one may be cached by visitors.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0b0b0d;
+        color: #f3efe8;
+        font-family: Inter, sans-serif;
+      }
+      .card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        width: 100%;
+        height: 100%;
+        padding: 0 80px;
+        background:
+          radial-gradient(560px 380px at 78% 22%, rgba(216, 180, 140, 0.2), transparent 70%),
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px;
+      }
+      .photo {
+        flex: none;
+        width: 360px;
+        height: 450px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 34px;
+        background: #151518;
+        box-shadow: 0 30px 80px -30px rgba(216, 180, 140, 0.35);
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+        border-radius: 26px;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: #d8b48c;
+        color: #1b130b;
+        font: 700 26px 'Space Grotesk', sans-serif;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        margin-top: 34px;
+        font: 700 78px/1 'Space Grotesk', sans-serif;
+        letter-spacing: -0.035em;
+      }
+      .role {
+        margin-top: 18px;
+        font: 600 34px 'Space Grotesk', sans-serif;
+        color: #d8b48c;
+      }
+      .stack {
+        margin-top: 14px;
+        font-size: 25px;
+        color: #a8a29a;
+      }
+      .facts {
+        display: flex;
+        gap: 14px;
+        margin-top: 40px;
+      }
+      .facts span {
+        padding: 10px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(21, 21, 24, 0.8);
+        font-size: 20px;
+        font-weight: 500;
+        color: #f3efe8;
+      }
+      .url {
+        position: absolute;
+        right: 80px;
+        bottom: 46px;
+        font: 500 20px 'JetBrains Mono', monospace;
+        color: #7b766f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="photo"><img src="../public/profiles/daksh-headshot.jpg" alt="" /></div>
+      <div>
+        <span class="mark">DP</span>
+        <h1>Daksh Pathak</h1>
+        <p class="role">Software Engineer</p>
+        <p class="stack">Angular · TypeScript · React · GraphQL</p>
+        <div class="facts">
+          <span>5+ years</span>
+          <span>8 production apps</span>
+          <span>Kitchener, ON</span>
+        </div>
+      </div>
+      <p class="url">dakshpathak.vercel.app</p>
+    </div>
+  </body>
+</html>

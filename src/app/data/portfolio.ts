@@ -83,6 +83,21 @@ export interface Project {
   tags: string[];
   /** Skill names (as in SKILL_GROUPS) this project used; drives the skill explorer. */
   uses: string[];
+
+  // ---- Case study page (/projects/<id>) ----------------------------------
+  /** Id of the job (in EXPERIENCE) this was built in. */
+  job?: string;
+  /** What I built: the main list on the case study page. */
+  built: string[];
+  /**
+   * Measurable results, such as "Cut booking time from 5 minutes to 2". The Results section only
+   * appears once this has entries, so leave it out rather than guess.
+   */
+  outcomes?: string[];
+  /** Screenshots, served from public/ (for example /projects/ems-dashboard.png). */
+  screenshots?: { src: string; alt: string }[];
+  /** Public links, such as a live site or source code. */
+  links?: { label: string; url: string }[];
 }
 
 export interface Education {
@@ -94,6 +109,28 @@ export interface Education {
   description: string;
   courses: string[];
 }
+
+/** Where the site is published. Used for canonical URLs, link previews and the sitemap. */
+export const SITE = {
+  url: 'https://dakshpathak.vercel.app',
+  name: 'Daksh Pathak',
+  title: 'Daksh Pathak · Software Engineer',
+  description:
+    'Daksh Pathak is a software engineer in Kitchener, Ontario with 5+ years of experience building enterprise web applications with TypeScript, Angular and React.',
+  /** Source code of this site. */
+  repo: 'https://github.com/DPathak16/Website',
+};
+
+/**
+ * The contact form sends messages through Web3Forms (https://web3forms.com), a free form-to-email service.
+ * To turn it on: sign up there with the inbox you want messages delivered to, then paste the access key
+ * it gives you below. The key is designed to sit in public page code. Until a key is set, the form opens
+ * the visitor's email app with their message filled in instead.
+ */
+export const CONTACT_FORM = {
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: '',
+};
 
 export const PROFILE: Profile = {
   name: 'Daksh Pathak',
@@ -308,6 +345,12 @@ export const PROJECTS: Project[] = [
       'Secure, role-based dashboards for employee and business data, with GraphQL services presenting SQL-backed information for enterprise reporting.',
     tags: ['Angular', 'GraphQL', 'Role-based access'],
     uses: ['Angular', 'TypeScript', 'GraphQL'],
+    job: 'nova-tech',
+    built: [
+      'Secure, role-based dashboards for employee and business data.',
+      'GraphQL services that present SQL-backed information in the interface.',
+      'Views that support enterprise reporting.',
+    ],
   },
   {
     id: 'drive-test',
@@ -320,6 +363,13 @@ export const PROJECTS: Project[] = [
       'Appointment booking and scheduling with real-time slot availability, responsive booking screens, secure sign-in and backend integration.',
     tags: ['Angular', 'TypeScript', 'REST'],
     uses: ['Angular', 'TypeScript', 'RESTful APIs'],
+    job: 'nova-tech',
+    built: [
+      'Appointment booking and scheduling workflows.',
+      'Real-time slot availability while people book.',
+      'Responsive booking interfaces for desktop and mobile.',
+      'Secure sign-in and integration with the backend services.',
+    ],
   },
   {
     id: 'service-booking',
@@ -332,6 +382,13 @@ export const PROJECTS: Project[] = [
       'Customer-facing and admin interfaces for a multi-role service booking platform, built from reusable components and role-specific workflows.',
     tags: ['Angular', 'TypeScript', 'Role-based UI'],
     uses: ['Angular', 'TypeScript'],
+    job: 'nova-tech',
+    built: [
+      'Customer-facing interfaces for booking services.',
+      'Administrative interfaces for the people running the platform.',
+      'Role-specific workflows for each type of user.',
+      'A shared set of reusable components behind both sides.',
+    ],
   },
   {
     id: 'srkkf',
@@ -344,6 +401,12 @@ export const PROJECTS: Project[] = [
       'Responsive, content-rich public website for the foundation’s nonprofit health and education initiatives, built to be accessible.',
     tags: ['Angular', 'Responsive', 'Accessibility'],
     uses: ['Angular', 'HTML5', 'CSS3'],
+    job: 'srkay',
+    built: [
+      'A responsive, content-rich public website for the foundation.',
+      'Pages presenting its nonprofit health and education initiatives.',
+      'Accessible interfaces that communicate its mission and programs.',
+    ],
   },
   {
     id: 'sphere',
@@ -355,6 +418,12 @@ export const PROJECTS: Project[] = [
     description: 'Interactive employee feedback dashboards and data visualizations for feedback collection and reporting.',
     tags: ['Angular', 'Dashboards', 'Charts'],
     uses: ['Angular', 'TypeScript'],
+    job: 'srkay',
+    built: [
+      'Interactive employee feedback dashboards.',
+      'Data visualizations for feedback reporting.',
+      'Screens that support the feedback collection workflow.',
+    ],
   },
   {
     id: 'hcis',
@@ -366,6 +435,12 @@ export const PROJECTS: Project[] = [
     description: 'HR modules for leave tracking, performance reviews and employee surveys, built from reusable components.',
     tags: ['Angular', 'REST APIs', 'Enterprise'],
     uses: ['Angular', 'TypeScript', 'RESTful APIs'],
+    job: 'srkay',
+    built: [
+      'HR modules for leave tracking, performance reviews and employee surveys.',
+      'Reusable components shared across the modules.',
+      'REST API integration for each module’s data.',
+    ],
   },
   {
     id: 'hirest',
@@ -377,6 +452,12 @@ export const PROJECTS: Project[] = [
     description: 'Candidate tracking and recruitment screens connected to SQL-backed data through REST APIs.',
     tags: ['Angular', 'TypeScript', 'REST'],
     uses: ['Angular', 'TypeScript', 'RESTful APIs'],
+    job: 'srkay',
+    built: [
+      'Candidate tracking screens for recruiters.',
+      'Recruitment screens supporting human resources workflows.',
+      'REST API integration with SQL-backed data.',
+    ],
   },
   {
     id: 'santokbaa',
@@ -388,6 +469,11 @@ export const PROJECTS: Project[] = [
     description: 'Multimedia site honoring global humanitarian leaders, with rich content and branding.',
     tags: ['Angular', 'Branding', 'Media'],
     uses: ['Angular'],
+    job: 'srkay',
+    built: [
+      'A multimedia site honoring global humanitarian leaders.',
+      'Rich content presented with consistent branding.',
+    ],
   },
   {
     id: 'portfolio',
@@ -400,6 +486,17 @@ export const PROJECTS: Project[] = [
       'The site you’re on: Angular 19 with build-time prerendering, signals, a hand-built design system, and light and dark themes.',
     tags: ['Angular 19', 'SSR', 'Signals'],
     uses: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'Git & GitHub', 'npm'],
+    built: [
+      'Prerendered at build time with Angular 19 and hydrated in the browser, so pages load fast and search engines see every word.',
+      'A small design system of CSS tokens, with dark and light themes.',
+      'An interactive terminal, a ⌘K command menu and a skill explorer that shows where I used each skill.',
+      'An app-style layout on phones, with a bottom tab bar and swipeable cards.',
+      'A playable career game and a case study page, like this one, for every project.',
+    ],
+    links: [
+      { label: 'Live site', url: SITE.url },
+      { label: 'Source code', url: SITE.repo },
+    ],
   },
 ];
 

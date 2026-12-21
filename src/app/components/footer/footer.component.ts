@@ -9,7 +9,7 @@ import { IconComponent } from '../../shared/icon.component';
     <footer>
       <div class="container inner">
         <p>© {{ year }} {{ name }}. Designed and built with Angular.</p>
-        <a href="#top" class="top">
+        <a href="#top" class="top" (click)="toTop($event)">
           Back to top
           <app-icon name="arrow-up" />
         </a>
@@ -54,4 +54,9 @@ import { IconComponent } from '../../shared/icon.component';
 export class FooterComponent {
   protected readonly year = new Date().getFullYear();
   protected readonly name = PROFILE.name;
+
+  protected toTop(event: Event): void {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

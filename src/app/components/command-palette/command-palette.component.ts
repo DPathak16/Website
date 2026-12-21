@@ -97,6 +97,14 @@ export class CommandPaletteComponent {
       run: () => this.actions.toggleTheme(),
     },
     {
+      id: 'play',
+      group: 'Actions',
+      label: 'Play the career game',
+      icon: 'gamepad',
+      keywords: 'game fun interactive explore',
+      run: () => this.actions.play(),
+    },
+    {
       id: 'terminal',
       group: 'Actions',
       label: 'Open the terminal',
@@ -124,8 +132,8 @@ export class CommandPaletteComponent {
         label: project.name,
         hint: project.category,
         icon: project.icon,
-        keywords: `${project.company} ${project.tags.join(' ')}`,
-        run: () => this.actions.scrollTo(`project-${project.id}`, true) || this.actions.scrollTo('projects'),
+        keywords: `${project.company} ${project.tags.join(' ')} case study`,
+        run: () => this.actions.openProject(project.id),
       }),
     ),
     ...this.focus.explorable.map(

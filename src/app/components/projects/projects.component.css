@@ -83,6 +83,8 @@ h3 {
 
 .from {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-top: auto;
@@ -99,6 +101,41 @@ h3 {
 .from .mono {
   color: var(--text-subtle);
   font-weight: 400;
+}
+
+/* The whole card opens the case study. */
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.case-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.case-link .icon {
+  --icon-size: 0.95rem;
+  transition: transform 0.25s var(--ease);
+}
+
+.project:hover .case-link .icon {
+  transform: translateX(3px);
+}
+
+.case-link:focus-visible {
+  outline: none;
+}
+
+.project:has(.case-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (max-width: 900px) {

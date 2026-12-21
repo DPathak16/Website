@@ -1,0 +1,199 @@
+<app-page-header backLabel="Back to site" />
+
+<main id="main" tabindex="-1" class="play container">
+  <div class="title-row">
+    <div>
+      <p class="eyebrow">Career Quest</p>
+      <h1>Play through my career</h1>
+    </div>
+    <p class="keys">
+      @if (touch()) {
+        Use the buttons on screen.
+      } @else {
+        <kbd>←</kbd><kbd>→</kbd> move · <kbd>↑</kbd> / <kbd>Space</kbd> jump · <kbd>E</kbd> open · <kbd>Esc</kbd> pause
+      }
+    </p>
+  </div>
+
+  <div
+    #stage
+    class="stage"
+    tabindex="-1"
+    role="application"
+    aria-roledescription="game"
+    aria-label="Career Quest. Move with the arrow keys, jump with Space, open project screens with E, pause with Escape."
+  >
+    <canvas #canvas aria-hidden="true"></canvas>
+
+    <div class="hud" [class.hidden]="phase() === 'intro' || phase() === 'done'">
+      <div class="where">
+        <span class="mono">{{ zone().years }}</span>
+        <strong>{{ zone().name }}</strong>
+        <span class="track" aria-hidden="true"><span [style.width.%]="progress() * 100"></span></span>
+      </div>
+      <div class="score" aria-label="Score">
+        <span title="Skills collected"><b>{{ skills() }}</b>/{{ totals.skills }} skills</span>
+        <span title="Bugs fixed"><b>{{ bugs() }}</b> bugs</span>
+        <span title="Projects opened"><b>{{ seen().length }}</b>/{{ totals.projects }} projects</span>
+        <button type="button" class="hud-btn" (click)="pause()" aria-label="Pause">
+          <app-icon name="pause" />
+        </button>
+      </div>
+    </div>
+
+    @if (milestone(); as m) {
+      <aside class="milestone" aria-hidden="true">
+        <span class="mono">{{ m.years }}</span>
+        <strong>{{ m.title }}</strong>
+        <span class="org">{{ m.org }}</span>
+        <p>{{ m.text }}</p>
+      </aside>
+    }
+
+    @if (toast(); as t) {
+      <p class="toast" [class]="t.tone" aria-hidden="true">{{ t.text }}</p>
+    }
+
+    @if (near(); as p) {
+      @if (phase() === 'playing') {
+        <button type="button" class="near" (click)="openProject()">
+          <app-icon name="layout" />
+          <span>{{ p.name }}</span>
+          <kbd>{{ touch() ? 'Open' : 'E' }}</kbd>
+        </button>
+      }
+    }
+
+    @if (touch() && phase() === 'playing') {
+      <div class="pad left" aria-hidden="true">
+        <button type="button" (pointerdown)="hold('left', true, $event)" (pointerup)="hold('left', false)" (pointercancel)="hold('left', false)" (pointerleave)="hold('left', false)" (contextmenu)="$event.preventDefault()">◀</button>
+        <button type="button" (pointerdown)="hold('right', true, $event)" (pointerup)="hold('right', false)" (pointercancel)="hold('right', false)" (pointerleave)="hold('right', false)" (contextmenu)="$event.preventDefault()">▶</button>
+      </div>
+      <div class="pad right" aria-hidden="true">
+        <button type="button" class="jump" (pointerdown)="hold('jump', true, $event)" (pointerup)="hold('jump', false)" (pointercancel)="hold('jump', false)" (pointerleave)="hold('jump', false)" (contextmenu)="$event.preventDefault()">Jump</button>
+      </div>
+    }
+
+    @switch (phase()) {
+      @case ('intro') {
+        <div class="overlay">
+          <div class="panel">
+            <span class="badge"><app-icon name="gamepad" /></span>
+            <h2>Career Quest</h2>
+            <p>
+              Run through 5+ years of my career, from university to today. Collect the skills I picked up, jump on
+              bugs to fix them, and stop at the screens to see the projects I built.
+            </p>
+            <ul class="legend">
+              @if (touch()) {
+                <li><kbd>◀ ▶</kbd> Move</li>
+                <li><kbd>Jump</kbd> Jump</li>
+                <li><kbd>Open</kbd> Read about a project</li>
+              } @else {
+                <li><kbd>← →</kbd> Move</li>
+                <li><kbd>↑</kbd> <kbd>Space</kbd> Jump</li>
+                <li><kbd>E</kbd> <kbd>↓</kbd> Read about a project</li>
+                <li><kbd>Esc</kbd> Pause</li>
+              }
+            </ul>
+            <button #primary type="button" class="btn btn-primary" (click)="startGame()">
+              <app-icon name="play" />
+              Start
+            </button>
+            <a class="skip" routerLink="/">Prefer reading? Everything’s on the home page.</a>
+          </div>
+        </div>
+      }
+      @case ('paused') {
+        <div class="overlay">
+          <div class="panel" role="dialog" aria-modal="true" aria-label="Paused">
+            <h2>Paused</h2>
+            <div class="actions">
+              <button #primary type="button" class="btn btn-primary" (click)="resume()">
+                <app-icon name="play" />
+                Resume
+              </button>
+              <button type="button" class="btn btn-ghost" (click)="restart()">
+                <app-icon name="rotate" />
+                Restart
+              </button>
+            </div>
+            <a class="skip" routerLink="/">Back to the site</a>
+          </div>
+        </div>
+      }
+      @case ('project') {
+        @if (project(); as p) {
+          <div class="overlay">
+            <div class="panel project" role="dialog" aria-modal="true" [attr.aria-label]="p.name">
+              <p class="eyebrow">{{ p.company }} · {{ p.category }}</p>
+              <h2>{{ p.name }}</h2>
+              <p>{{ p.description }}</p>
+              <div class="chips">
+                @for (tag of p.tags; track tag) {
+                  <span class="chip">{{ tag }}</span>
+                }
+              </div>
+              <div class="actions">
+                <button #primary type="button" class="btn btn-primary" (click)="closeProject()">
+                  <app-icon name="play" />
+                  Keep playing
+                </button>
+                <a class="btn btn-ghost" [routerLink]="['/projects', p.id]">
+                  Read the case study
+                  <app-icon name="arrow-right" />
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      }
+      @case ('done') {
+        <div class="overlay">
+          <div class="panel" role="dialog" aria-modal="true" aria-label="Results">
+            <span class="badge"><app-icon name="award" /></span>
+            <h2>You made it!</h2>
+            <p>That’s 5+ years of my career in {{ elapsed() }}.</p>
+            <dl class="results">
+              <div>
+                <dt>Skills</dt>
+                <dd>{{ skills() }}/{{ totals.skills }}</dd>
+              </div>
+              <div>
+                <dt>Bugs fixed</dt>
+                <dd>{{ bugs() }}/{{ totals.bugs }}</dd>
+              </div>
+              <div>
+                <dt>Projects</dt>
+                <dd>{{ seen().length }}/{{ totals.projects }}</dd>
+              </div>
+            </dl>
+            <div class="actions">
+              <a #primary class="btn btn-primary" routerLink="/" fragment="contact">
+                <app-icon name="mail" />
+                Get in touch
+              </a>
+              <a class="btn btn-ghost" [href]="resumeUrl" target="_blank" rel="noopener">
+                <app-icon name="download" />
+                Résumé
+              </a>
+              <button type="button" class="btn btn-ghost" (click)="startGame()">
+                <app-icon name="rotate" />
+                Play again
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <p class="foot">
+    @if (touch()) {
+      Tip: turn your phone sideways for a wider view.
+    }
+    <a routerLink="/">Prefer reading? Everything’s on the home page.</a>
+  </p>
+
+  <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+</main>

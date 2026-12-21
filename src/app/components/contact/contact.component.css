@@ -41,12 +41,18 @@
   color: var(--text-muted);
 }
 
+.or {
+  margin-top: 2.25rem;
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+}
+
 .email-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 2.25rem;
+  margin-top: 0.9rem;
 }
 
 .copy {

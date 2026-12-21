@@ -74,6 +74,8 @@ export class TerminalComponent {
     { name: 'contact', help: 'How to reach me (copies my email)', run: () => this.contact() },
     { name: 'hire', help: '', hidden: true, run: () => this.contact() },
     { name: 'resume', help: 'Open my résumé (PDF)', run: () => this.resume() },
+    { name: 'open', args: '<project>', help: 'Read a project’s case study', run: (args) => this.open(args.join(' ')) },
+    { name: 'play', help: 'Play my career as a game', run: () => this.play() },
     { name: 'goto', args: '<section>', help: 'Scroll to a section', run: (args) => this.goto(args[0]) },
     { name: 'ls', help: '', hidden: true, run: () => this.goto(undefined) },
     { name: 'theme', args: '[dark|light]', help: 'Switch the color theme', run: (args) => this.theme(args[0]) },
@@ -176,7 +178,8 @@ export class TerminalComponent {
       return matches.length === 1 ? `${matches[0].name} ` : null;
     }
 
-    const options = name === 'goto' ? SECTIONS : name === 'theme' ? ['dark', 'light'] : [];
+    const options =
+      name === 'goto' ? SECTIONS : name === 'theme' ? ['dark', 'light'] : name === 'open' ? PROJECTS.map((p) => p.id) : [];
     const matches = options.filter((o) => o.startsWith(arg.toLowerCase()));
     return matches.length === 1 ? `${name} ${matches[0]}` : null;
   }
@@ -218,8 +221,8 @@ export class TerminalComponent {
 
   private projects(): Line[] {
     return [
-      ...PROJECTS.map((p) => line(seg('▸ '), seg(p.name, 'strong'), seg(` · ${p.category}`, 'muted'))),
-      line(seg('Details: '), seg('goto projects', 'accent')),
+      ...PROJECTS.map((p) => line(seg('▸ '), seg(p.name, 'strong'), seg(` · ${p.id}`, 'accent'))),
+      line(seg('Case study: '), seg('open <project>', 'accent'), seg(`  e.g. open ${PROJECTS[0].id}`, 'muted')),
     ];
   }
 
@@ -247,6 +250,21 @@ export class TerminalComponent {
       return [line(seg(`No section called "${target}". `, 'error'), seg('Try: '), seg(SECTIONS.join(', '), 'accent'))];
     }
     return [text(`→ ${id}`, 'success')];
+  }
+
+  private open(query: string): Line[] {
+    const q = query.trim().toLowerCase();
+    const project = q ? PROJECTS.find((p) => p.id === q || p.name.toLowerCase().startsWith(q)) : undefined;
+    if (!project) {
+      return [line(seg(q ? `No project called "${query}". ` : 'Usage: open <project>. ', 'error'), seg('Ids: '), seg(PROJECTS.map((p) => p.id).join('  '), 'accent'))];
+    }
+    setTimeout(() => this.actions.openProject(project.id), 350);
+    return [text(`Opening the ${project.name} case study…`, 'success')];
+  }
+
+  private play(): Line[] {
+    setTimeout(() => this.actions.play(), 350);
+    return [text('Loading the game… use ← → to move and ↑ or Space to jump.', 'success')];
   }
 
   private theme(choice: string | undefined): Line[] {

@@ -12,14 +12,67 @@
     <meta name="author" content="Daksh Pathak" />
     <meta name="theme-color" content="#0b0b0d" />
 
+    <link rel="canonical" href="https://dakshpathak.vercel.app/" />
+
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X). Pages update these through SeoService. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daksh Pathak" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content="https://dakshpathak.vercel.app/" />
     <meta property="og:title" content="Daksh Pathak · Software Engineer" />
     <meta
       property="og:description"
       content="Software engineer building fast, secure and accessible web applications with TypeScript, Angular and React."
     />
-    <meta property="og:image" content="/profiles/daksh-headshot.jpg" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://dakshpathak.vercel.app/og/daksh-pathak.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daksh Pathak, Software Engineer: Angular, TypeScript and React" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daksh Pathak · Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software engineer building fast, secure and accessible web applications with TypeScript, Angular and React."
+    />
+    <meta name="twitter:image" content="https://dakshpathak.vercel.app/og/daksh-pathak.jpg" />
+
+    <!-- Tells search engines who this site is about. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://dakshpathak.vercel.app/#person",
+            "name": "Daksh Pathak",
+            "jobTitle": "Software Engineer",
+            "url": "https://dakshpathak.vercel.app/",
+            "image": "https://dakshpathak.vercel.app/profiles/daksh-headshot.jpg",
+            "description": "Software engineer with 5+ years of experience building enterprise web applications with TypeScript, Angular and React.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kitchener",
+              "addressRegion": "ON",
+              "addressCountry": "CA"
+            },
+            "worksFor": { "@type": "Organization", "name": "Nova Tech" },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "Conestoga College" },
+              { "@type": "CollegeOrUniversity", "name": "Gujarat Technological University" }
+            ],
+            "knowsAbout": ["Angular", "TypeScript", "JavaScript", "React", "Next.js", "RxJS", "NgRx", "GraphQL", "REST APIs", "Accessibility"],
+            "sameAs": ["https://www.linkedin.com/in/dakshdp/", "https://github.com/Daksh-thelostauthor"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dakshpathak.vercel.app/#website",
+            "url": "https://dakshpathak.vercel.app/",
+            "name": "Daksh Pathak",
+            "author": { "@id": "https://dakshpathak.vercel.app/#person" }
+          }
+        ]
+      }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -30,6 +83,30 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!--
+      The host falls back to the home page's HTML for unknown paths. AppComponent stamps each prerendered page
+      with data-path; if it doesn't match the address, hide the content until the right page (or the 404 page)
+      has rendered, so visitors never see a flash of the wrong page.
+    -->
+    <style>
+      html.route-pending app-root {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var built = root.getAttribute('data-path');
+        var here = location.pathname.replace(/\/+$/, '') || '/';
+        if (built && built !== here) {
+          root.classList.add('route-pending');
+          setTimeout(function () {
+            root.classList.remove('route-pending');
+          }, 4000);
+        }
+      })();
+    </script>
 
     <!-- Apply the saved theme before first paint to avoid a flash. -->
     <script>
@@ -184,7 +261,8 @@
         try {
           var root = document.documentElement;
           var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (location.hash || reduce || sessionStorage.getItem('intro-seen')) return;
+          var home = (location.pathname.replace(/\/+$/, '') || '/') === '/';
+          if (!home || location.hash || reduce || sessionStorage.getItem('intro-seen')) return;
           sessionStorage.setItem('intro-seen', '1');
           root.classList.add('intro');
 

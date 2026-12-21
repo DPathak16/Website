@@ -6,12 +6,15 @@
       <p class="eyebrow">Contact</p>
       <h2 class="title">Let’s build something great together.</h2>
       <p class="lead">
-        Have a project, a role, or just want to talk Angular and frontend architecture? My inbox is always
-        open.
+        Have a project, a role, or just want to talk Angular and frontend architecture? Send me a message and
+        I’ll get back to you.
       </p>
 
+      <app-contact-form />
+
+      <p class="or">Or email me directly</p>
       <div class="email-row">
-        <a class="btn btn-primary" [href]="'mailto:' + profile.email">
+        <a class="btn btn-ghost" [href]="'mailto:' + profile.email">
           <app-icon name="mail" />
           {{ profile.email }}
         </a>
