@@ -2,6 +2,7 @@
  * Career Quest: a small canvas platformer. Plain TypeScript (no Angular), so it only ever runs in
  * the browser; PlayComponent owns the overlays, the HUD and the input wiring.
  */
+import type { GameSave } from './game-save';
 import { GROUND, Level, VIEW_H, Zone } from './level';
 
 const GRAVITY = 1900;
@@ -111,7 +112,7 @@ const FONT_MONO = '"JetBrains Mono", ui-monospace, monospace';
 export class CareerGame {
   readonly input: GameInput = { left: false, right: false, jump: false };
 
-  private readonly ctx: CanvasRenderingContext2D;
+  private ctx: CanvasRenderingContext2D;
   private palette: Palette;
   private width = 0;
   private height = 0;
@@ -138,7 +139,7 @@ export class CareerGame {
   private acc = 0;
 
   constructor(
-    private readonly canvas: HTMLCanvasElement,
+    private canvas: HTMLCanvasElement,
     private readonly level: Level,
     private readonly events: GameEvents,
     palette: Palette,
@@ -178,6 +179,49 @@ export class CareerGame {
       bugs: this.bugs.filter((b) => b.fixedAt !== null).length,
       bugsTotal: this.bugs.length,
     };
+  }
+
+  /** The player's progress, to pick up later from the same spot. */
+  snapshot(): GameSave {
+    const p = this.player;
+    return {
+      version: 1,
+      x: Math.round(p.x),
+      y: Math.round(p.y),
+      face: p.face,
+      taken: this.tokens.map((t) => t.taken),
+      fixed: this.bugs.map((b) => b.fixedAt !== null),
+      zones: [...this.seenZones],
+      kiosks: [...this.seenKiosks],
+    };
+  }
+
+  /** Puts a saved game back. Returns false, changing nothing, if the save doesn't fit this level. */
+  restore(save: GameSave): boolean {
+    if (save.taken?.length !== this.tokens.length || save.fixed?.length !== this.bugs.length) return false;
+    this.reset();
+    const p = this.player;
+    p.x = Math.max(0, Math.min(this.level.width - PLAYER_W, Number(save.x) || 0));
+    p.y = Math.min(Number(save.y) || 0, GROUND - PLAYER_H);
+    p.face = save.face < 0 ? -1 : 1;
+    p.onGround = p.y >= GROUND - PLAYER_H;
+    save.taken.forEach((taken, i) => (this.tokens[i].taken = !!taken));
+    // Fixed long ago, so the "fixed" label has already faded.
+    save.fixed.forEach((fixed, i) => (this.bugs[i].fixedAt = fixed ? -10 : null));
+    for (const zone of save.zones ?? []) this.seenZones.add(zone);
+    for (const id of save.kiosks ?? []) this.seenKiosks.add(id);
+    this.updateZone();
+    this.updateKiosk();
+    this.followCamera(1);
+    this.render();
+    return true;
+  }
+
+  /** Draws on a new canvas, for when the page rebuilds its view (hot reload does in development). */
+  attach(canvas: HTMLCanvasElement): void {
+    if (canvas === this.canvas) return;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d')!;
   }
 
   /** Projects whose screens were opened get a check mark. */

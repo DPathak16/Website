@@ -106,16 +106,25 @@
       }
       @case ('paused') {
         <div class="overlay">
-          <div class="panel" role="dialog" aria-modal="true" aria-label="Paused">
-            <h2>Paused</h2>
+          <div class="panel" role="dialog" aria-modal="true" [attr.aria-label]="welcomeBack() ? 'Welcome back' : 'Paused'">
+            @if (welcomeBack()) {
+              <span class="badge"><app-icon name="gamepad" /></span>
+              <h2>Welcome back</h2>
+              <p>
+                Your game is right where you left it, at {{ zone().name }}: {{ skills() }}/{{ totals.skills }} skills
+                and {{ seen().length }}/{{ totals.projects }} projects so far.
+              </p>
+            } @else {
+              <h2>Paused</h2>
+            }
             <div class="actions">
               <button #primary type="button" class="btn btn-primary" (click)="resume()">
                 <app-icon name="play" />
-                Resume
+                {{ welcomeBack() ? 'Continue' : 'Resume' }}
               </button>
               <button type="button" class="btn btn-ghost" (click)="restart()">
                 <app-icon name="rotate" />
-                Restart
+                {{ welcomeBack() ? 'Start over' : 'Restart' }}
               </button>
             </div>
             <a class="skip" routerLink="/">Back to the site</a>
@@ -126,6 +135,9 @@
         @if (project(); as p) {
           <div class="overlay">
             <div class="panel project" role="dialog" aria-modal="true" [attr.aria-label]="p.name">
+              <button type="button" class="close" (click)="closeProject()" aria-label="Close and resume the game">
+                <app-icon name="close" />
+              </button>
               <p class="eyebrow">{{ p.company }} · {{ p.category }}</p>
               <h2>{{ p.name }}</h2>
               <p>{{ p.description }}</p>
@@ -137,13 +149,19 @@
               <div class="actions">
                 <button #primary type="button" class="btn btn-primary" (click)="closeProject()">
                   <app-icon name="play" />
-                  Keep playing
+                  Resume game
                 </button>
                 <a class="btn btn-ghost" [routerLink]="['/projects', p.id]">
                   Read the case study
                   <app-icon name="arrow-right" />
                 </a>
               </div>
+              <p class="note">
+                @if (!touch()) {
+                  <kbd>Esc</kbd> also resumes.
+                }
+                Your spot is saved if you open the case study, so you can come back to it.
+              </p>
             </div>
           </div>
         }

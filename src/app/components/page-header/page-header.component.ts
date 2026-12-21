@@ -16,9 +16,18 @@ import { ThemeService } from '../../shared/theme.service';
           <span class="brand-name">Daksh Pathak</span>
         </a>
         <div class="actions">
-          <a class="btn btn-ghost btn-sm back" routerLink="/" [fragment]="backTo()">
-            <app-icon name="arrow-left" />
-            {{ backLabel() }}
+          <a
+            class="btn btn-sm back"
+            [class.btn-ghost]="!backHighlight()"
+            [class.btn-primary]="backHighlight()"
+            [routerLink]="backPath()"
+            [fragment]="backTo()"
+          >
+            <app-icon [name]="backHighlight() ? 'gamepad' : 'arrow-left'" />
+            <span [class.long]="backShort()">{{ backLabel() }}</span>
+            @if (backShort()) {
+              <span class="short" aria-hidden="true">{{ backShort() }}</span>
+            }
           </a>
           <button type="button" class="icon-btn" (click)="palette.open()" aria-label="Open command menu">
             <app-icon name="search" />
@@ -78,18 +87,40 @@ import { ThemeService } from '../../shared/theme.service';
       align-items: center;
       gap: 0.5rem;
     }
+    .short {
+      display: none;
+    }
     @media (max-width: 480px) {
       .brand-name {
         display: none;
+      }
+    }
+    @media (max-width: 370px) {
+      .long {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .short {
+        display: inline;
       }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageHeaderComponent {
-  /** Home-page section the back link returns to. */
+  /** Page the back link returns to. */
+  readonly backPath = input('/');
+  /** Section of that page to return to. */
   readonly backTo = input<string | undefined>(undefined);
   readonly backLabel = input('Home');
+  /** A shorter label for narrow phones; the full one stays for screen readers. */
+  readonly backShort = input<string | undefined>(undefined);
+  /** Shows the back link as a filled button with a game icon, for returning to a game in progress. */
+  readonly backHighlight = input(false);
 
   protected readonly palette = inject(CommandPaletteService);
   protected readonly theme = inject(ThemeService);

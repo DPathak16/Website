@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { PageHeaderComponent } from '../../components/page-header/page-header.component';
@@ -6,6 +6,7 @@ import { EXPERIENCE, PROFILE, PROJECTS } from '../../data/portfolio';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { SeoService } from '../../shared/seo.service';
+import { readSavedGame } from '../play/game-save';
 
 /** /projects/:id: the full story behind one project card. */
 @Component({
@@ -30,8 +31,12 @@ export class CaseStudyComponent {
   });
   protected readonly prev = computed(() => PROJECTS[(this.index() - 1 + PROJECTS.length) % PROJECTS.length]);
   protected readonly next = computed(() => PROJECTS[(this.index() + 1) % PROJECTS.length]);
+  /** A Career Quest game is saved for this visit, so the header offers to go back to it. */
+  protected readonly gameSaved = signal(false);
 
   constructor() {
+    // Checked after hydration: the prerendered page never knows about a saved game.
+    afterNextRender(() => this.gameSaved.set(readSavedGame() !== null));
     const seo = inject(SeoService);
     effect(() => {
       const p = this.project();

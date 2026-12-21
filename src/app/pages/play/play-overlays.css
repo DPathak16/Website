@@ -3,15 +3,17 @@
 .overlay {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
   padding: 1rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: color-mix(in srgb, var(--bg) 62%, transparent);
   backdrop-filter: blur(3px);
 }
 
+/* Centered, but a panel taller than the space scrolls from its top instead of being cut off. */
 .panel {
+  margin: auto;
   display: grid;
   justify-items: center;
   gap: 0.9rem;
@@ -36,8 +38,39 @@
 }
 
 .project {
+  position: relative;
   justify-items: start;
   text-align: left;
+}
+
+/* Corner close button on the project panel. */
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  --icon-size: 1rem;
+}
+
+.close:hover {
+  border-color: var(--accent);
+}
+
+.project .eyebrow {
+  padding-right: 2.5rem;
+}
+
+.panel .note {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
 }
 
 .badge {
@@ -156,4 +189,22 @@ kbd {
 .foot a {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* The stage is short on phones and in short windows: panels cover the screen, so every button shows. */
+@media (max-width: 700px), (max-height: 560px) {
+  .overlay {
+    position: fixed;
+    z-index: 60;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+  }
+
+  .panel {
+    gap: 0.75rem;
+  }
+
+  .panel h2 {
+    font-size: 1.4rem;
+  }
 }

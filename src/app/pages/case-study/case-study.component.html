@@ -1,4 +1,10 @@
-<app-page-header backTo="projects" backLabel="All projects" />
+<app-page-header
+  [backPath]="gameSaved() ? '/play' : '/'"
+  [backTo]="gameSaved() ? undefined : 'projects'"
+  [backLabel]="gameSaved() ? 'Back to the game' : 'All projects'"
+  [backShort]="gameSaved() ? 'Resume' : undefined"
+  [backHighlight]="gameSaved()"
+/>
 
 <main id="main" tabindex="-1">
   @if (project(); as p) {

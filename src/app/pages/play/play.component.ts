@@ -6,6 +6,7 @@ import {
   ElementRef,
   Injector,
   afterNextRender,
+  afterRender,
   computed,
   effect,
   inject,
@@ -21,6 +22,7 @@ import { IconComponent } from '../../shared/icon.component';
 import { SeoService } from '../../shared/seo.service';
 import { ThemeService } from '../../shared/theme.service';
 import { CareerGame, GameEvents, readPalette } from './career-game';
+import { clearSavedGame, readSavedGame, writeSavedGame } from './game-save';
 import { Zone, buildLevel } from './level';
 
 type Phase = 'intro' | 'playing' | 'paused' | 'project' | 'done';
@@ -41,6 +43,7 @@ const OPEN = ['ArrowDown', 's', 'S', 'e', 'E', 'Enter'];
     '(window:keydown)': 'onKey($event, true)',
     '(window:keyup)': 'onKey($event, false)',
     '(document:visibilitychange)': 'onVisibility()',
+    '(window:pagehide)': 'saveProgress()',
   },
 })
 export class PlayComponent {
@@ -65,6 +68,8 @@ export class PlayComponent {
   protected readonly seen = signal<string[]>([]);
   protected readonly elapsed = signal('');
   protected readonly touch = signal(false);
+  /** The game was picked up from a save, so the pause panel greets the player instead. */
+  protected readonly welcomeBack = signal(false);
   /** Text for screen readers: milestones and nearby projects. */
   protected readonly announcement = signal('');
   protected readonly totals = {
@@ -76,6 +81,8 @@ export class PlayComponent {
 
   private game?: CareerGame;
   private resizer?: ResizeObserver;
+  /** The stage the game is drawing in; the view can be rebuilt with new elements. */
+  private stageEl?: HTMLElement;
   private milestoneTimer?: ReturnType<typeof setTimeout>;
   private toastTimer?: ReturnType<typeof setTimeout>;
   private playStarted = 0;
@@ -90,6 +97,7 @@ export class PlayComponent {
     });
 
     afterNextRender(() => this.setup());
+    afterRender(() => this.attachView());
     inject(DestroyRef).onDestroy(() => this.teardown());
 
     effect(() => {
@@ -127,11 +135,23 @@ export class PlayComponent {
       const { width, height } = entry.contentRect;
       this.game?.resize(width, height, window.devicePixelRatio);
     });
-    this.resizer.observe(this.stage().nativeElement);
+    this.attachView();
+    this.restoreProgress();
     this.focusPrimary();
   }
 
+  /** Keeps the game drawing in the stage on screen, even if the view was rebuilt after setup. */
+  private attachView(): void {
+    const stage = this.stage().nativeElement;
+    if (!this.game || stage === this.stageEl) return;
+    this.stageEl = stage;
+    this.game.attach(this.canvas().nativeElement);
+    this.resizer?.disconnect();
+    this.resizer?.observe(stage);
+  }
+
   private teardown(): void {
+    this.saveProgress();
     this.game?.destroy();
     this.resizer?.disconnect();
     clearTimeout(this.milestoneTimer);
@@ -146,6 +166,7 @@ export class PlayComponent {
   }
 
   protected resume(): void {
+    this.welcomeBack.set(false);
     this.phase.set('playing');
     this.playStarted = performance.now();
     this.game?.start();
@@ -162,6 +183,7 @@ export class PlayComponent {
 
   protected restart(): void {
     this.stopClock();
+    clearSavedGame();
     this.playedMs = 0;
     this.skills.set(0);
     this.bugs.set(0);
@@ -198,8 +220,32 @@ export class PlayComponent {
     this.elapsed.set(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`);
     this.milestone.set(null);
     this.phase.set('done');
+    clearSavedGame();
     this.announcement.set('You reached the end. Your results are on screen.');
     this.focusPrimary();
+  }
+
+  /** Keeps the player's spot for this visit, so leaving for a case study (or reloading) loses nothing. */
+  protected saveProgress(): void {
+    const game = this.game;
+    const phase = this.phase();
+    if (!game || phase === 'intro' || phase === 'done') return;
+    const playing = phase === 'playing' ? performance.now() - this.playStarted : 0;
+    writeSavedGame({ game: game.snapshot(), playedMs: this.playedMs + playing });
+  }
+
+  /** Picks up a saved game, paused, with a welcome-back panel. */
+  private restoreProgress(): void {
+    const saved = readSavedGame();
+    if (!saved || !this.game?.restore(saved.game)) return;
+    const stats = this.game.stats;
+    this.skills.set(stats.skills);
+    this.bugs.set(stats.bugs);
+    this.seen.set(saved.game.kiosks.filter((id) => PROJECTS.some((p) => p.id === id)));
+    this.playedMs = Math.max(0, Number(saved.playedMs) || 0);
+    this.welcomeBack.set(true);
+    this.phase.set('paused');
+    this.announcement.set(`Welcome back. Your game is paused at ${this.zone().name}.`);
   }
 
   private stopClock(): void {
