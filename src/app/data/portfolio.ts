@@ -151,7 +151,7 @@ export const PROFILE: Profile = {
 };
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'GitHub', url: 'https://github.com/Daksh-thelostauthor', icon: 'github' },
+  { label: 'GitHub', url: 'https://github.com/DPathak16', icon: 'github' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dakshdp/', icon: 'linkedin' },
   { label: 'Email', url: `mailto:${PROFILE.email}`, icon: 'mail' },
 ];
