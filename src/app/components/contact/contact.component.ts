@@ -1,33 +1,35 @@
-import { Component, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-// import { ContactsService } from '../../services/contact/contact.service';
-import { HttpClient } from '@angular/common/http';
-import { isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID } from '@angular/core';
-
-
+import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
+import { PROFILE, SOCIAL_LINKS } from '../../data/portfolio';
+import { IconComponent } from '../../shared/icon.component';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { ContactFormComponent } from '../contact-form/contact-form.component';
 
 @Component({
   selector: 'app-contact',
+  imports: [IconComponent, RevealDirective, ContactFormComponent],
   templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.css'],
-  imports: [CommonModule]
+  styleUrl: './contact.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ContactComponent {
-  contactLinks: any[] = [];
+export class ContactComponent implements OnDestroy {
+  protected readonly profile = PROFILE;
+  protected readonly links = SOCIAL_LINKS.filter((link) => link.icon !== 'mail');
+  protected readonly copied = signal(false);
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object, private http: HttpClient) {}
+  private resetTimer?: ReturnType<typeof setTimeout>;
 
-  ngOnInit() {
-    this.fetchContactLinks();
-  }
-
-  fetchContactLinks(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.http.get<{ contactLinks: any[] }>('/assets/contact/contact-data.json').subscribe(data => {
-        this.contactLinks = data.contactLinks; // Assuming contactLinks is an array in the JSON
-      });
+  protected async copyEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.profile.email);
+      this.copied.set(true);
+      clearTimeout(this.resetTimer);
+      this.resetTimer = setTimeout(() => this.copied.set(false), 2000);
+    } catch {
+      // Clipboard access can be blocked; the mailto button still works.
     }
   }
-  }
 
+  ngOnDestroy(): void {
+    clearTimeout(this.resetTimer);
+  }
+}

@@ -1,38 +1,309 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <title>PortfolioAngular</title>
+    <title>Daksh Pathak · Software Engineer</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Daksh Pathak is a software engineer in Kitchener, Ontario with 5+ years of experience building enterprise web applications with TypeScript, Angular and React."
+    />
+    <meta name="author" content="Daksh Pathak" />
+    <meta name="theme-color" content="#0b0b0d" />
+
+    <link rel="canonical" href="https://dakshpathak.vercel.app/" />
+
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X). Pages update these through SeoService. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daksh Pathak" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content="https://dakshpathak.vercel.app/" />
+    <meta property="og:title" content="Daksh Pathak · Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software engineer building fast, secure and accessible web applications with TypeScript, Angular and React."
+    />
+    <meta property="og:image" content="https://dakshpathak.vercel.app/og/daksh-pathak.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Daksh Pathak, Software Engineer: Angular, TypeScript and React" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Daksh Pathak · Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software engineer building fast, secure and accessible web applications with TypeScript, Angular and React."
+    />
+    <meta name="twitter:image" content="https://dakshpathak.vercel.app/og/daksh-pathak.jpg" />
+
+    <!-- Tells search engines who this site is about. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://dakshpathak.vercel.app/#person",
+            "name": "Daksh Pathak",
+            "jobTitle": "Software Engineer",
+            "url": "https://dakshpathak.vercel.app/",
+            "image": "https://dakshpathak.vercel.app/profiles/daksh-headshot.jpg",
+            "description": "Software engineer with 5+ years of experience building enterprise web applications with TypeScript, Angular and React.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kitchener",
+              "addressRegion": "ON",
+              "addressCountry": "CA"
+            },
+            "worksFor": { "@type": "Organization", "name": "Nova Tech" },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "Conestoga College" },
+              { "@type": "CollegeOrUniversity", "name": "Gujarat Technological University" }
+            ],
+            "knowsAbout": ["Angular", "TypeScript", "JavaScript", "React", "Next.js", "RxJS", "NgRx", "GraphQL", "REST APIs", "Accessibility"],
+            "sameAs": ["https://www.linkedin.com/in/dakshdp/", "https://github.com/DPathak16"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dakshpathak.vercel.app/#website",
+            "url": "https://dakshpathak.vercel.app/",
+            "name": "Daksh Pathak",
+            "author": { "@id": "https://dakshpathak.vercel.app/#person" }
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bebas+Neue&family=Caprasimo&family=Carter+One&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Fascinate+Inline&family=Fugaz+One&family=Goblin+One&family=Gravitas+One&family=Lilita+One&family=Lora:ital,wght@0,700;1,700&family=Lugrasimo&family=Righteous&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!--
+      The host falls back to the home page's HTML for unknown paths. AppComponent stamps each prerendered page
+      with data-path; if it doesn't match the address, hide the content until the right page (or the 404 page)
+      has rendered, so visitors never see a flash of the wrong page.
+    -->
+    <style>
+      html.route-pending app-root {
+        visibility: hidden;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var built = root.getAttribute('data-path');
+        var here = location.pathname.replace(/\/+$/, '') || '/';
+        if (built && built !== here) {
+          root.classList.add('route-pending');
+          setTimeout(function () {
+            root.classList.remove('route-pending');
+          }, 4000);
+        }
+      })();
+    </script>
+
+    <!-- Apply the saved theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+            if (saved === 'light') {
+              document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f5f1');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--
+      A short intro (about a second) that plays once per visit. It's skipped for links to a section and for
+      people who prefer reduced motion, and any key, tap or scroll skips it. Its styles are inlined here, not in
+      styles.css, because the build loads that stylesheet after first paint and the intro must cover the page
+      from the very first frame. Colours mirror the theme tokens in styles.css.
+    -->
+    <style>
+      .intro-screen {
+        --i-bg: #0b0b0d;
+        --i-text: #f3efe8;
+        --i-muted: #a8a29a;
+        --i-accent: #d8b48c;
+        --i-fill: #d8b48c;
+        --i-ink: #1b130b;
+        --i-glow: rgba(216, 180, 140, 0.22);
+        --i-track: rgba(255, 255, 255, 0.1);
+      }
+      [data-theme='light'] .intro-screen {
+        --i-bg: #f7f5f1;
+        --i-text: #1a1714;
+        --i-muted: #58524b;
+        --i-accent: #86683f;
+        --i-fill: #1a1714;
+        --i-ink: #faf7f2;
+        --i-glow: rgba(201, 168, 120, 0.28);
+        --i-track: rgba(28, 22, 16, 0.1);
+      }
+      html.intro .intro-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(34rem 26rem at 50% 45%, var(--i-glow), transparent 70%), var(--i-bg);
+        color: var(--i-text);
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+      }
+      html.intro-out .intro-screen {
+        animation: intro-lift 0.6s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+      }
+      html.intro-out .intro-inner {
+        animation: intro-fade 0.35s ease forwards;
+      }
+      .intro-inner {
+        display: grid;
+        justify-items: center;
+        text-align: center;
+      }
+      .intro-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 18px;
+        animation: intro-fill 0.3s 0.45s ease both;
+      }
+      .intro-mark svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .intro-mark rect {
+        fill: none;
+        stroke: var(--i-accent);
+        stroke-width: 2;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: intro-draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+      }
+      .intro-mark span {
+        color: var(--i-ink);
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        animation: intro-pop 0.35s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .intro-name,
+      .intro-role {
+        overflow: hidden;
+      }
+      .intro-name span,
+      .intro-role span {
+        display: block;
+        animation: intro-up 0.6s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .intro-name {
+        margin-top: 1.5rem;
+        font-size: clamp(1.75rem, 6vw, 2.5rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      .intro-role {
+        margin-top: 0.35rem;
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 0.95rem;
+        color: var(--i-muted);
+      }
+      .intro-role span {
+        animation-delay: 0.42s;
+      }
+      .intro-bar {
+        position: relative;
+        width: 7rem;
+        height: 2px;
+        margin-top: 1.75rem;
+        overflow: hidden;
+        border-radius: 2px;
+        background: var(--i-track);
+      }
+      .intro-bar::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--i-accent);
+        transform-origin: left;
+        animation: intro-load 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+      }
+      /* Hold the hero's entrance until the intro lifts, so it rises into view as the page is revealed. */
+      html.intro:not(.intro-out) app-hero * {
+        animation-play-state: paused !important;
+      }
+      @keyframes intro-draw { to { stroke-dashoffset: 0; } }
+      @keyframes intro-fill { from { background-color: transparent; } to { background-color: var(--i-fill); } }
+      @keyframes intro-pop { from { opacity: 0; transform: scale(0.7); } }
+      @keyframes intro-up { from { transform: translateY(105%); } }
+      @keyframes intro-load { from { transform: scaleX(0); } }
+      @keyframes intro-lift { to { transform: translateY(-100%); } }
+      @keyframes intro-fade { to { opacity: 0; transform: translateY(-1.5rem); } }
+    </style>
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var home = (location.pathname.replace(/\/+$/, '') || '/') === '/';
+          if (!home || location.hash || reduce || sessionStorage.getItem('intro-seen')) return;
+          sessionStorage.setItem('intro-seen', '1');
+          root.classList.add('intro');
+
+          var skipEvents = ['pointerdown', 'keydown', 'wheel'];
+          var lift = function () {
+            root.classList.add('intro-out');
+          };
+          var onAnimationEnd = function (event) {
+            if (event.animationName === 'intro-load') lift(); // the loading line has filled: reveal the page
+            if (event.animationName === 'intro-lift') end();
+          };
+          var end = function () {
+            root.classList.remove('intro', 'intro-out');
+            skipEvents.forEach(function (type) {
+              removeEventListener(type, lift);
+            });
+            removeEventListener('animationend', onAnimationEnd);
+          };
+          skipEvents.forEach(function (type) {
+            addEventListener(type, lift, { passive: true });
+          });
+          addEventListener('animationend', onAnimationEnd);
+          // Safety net, e.g. if the page opened in a background tab where animations don't run.
+          setTimeout(end, 4000);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <div id="app-loader">
-      <div class="card full-screen">
-        <div class="loader">
-          <p class="caprasimo-regular">loading</p>
-          <div class="words">
-            <span class="word cormorant-garamond-fontStyle">Code</span>
-            <span class="word cormorant-garamond-fontStyle">Logic</span>
-            <span class="word cormorant-garamond-fontStyle">Animation</span>
-            <span class="word cormorant-garamond-fontStyle">Styles</span>
-            <span class="word cormorant-garamond-fontStyle">Design</span>
-            <span class="word cormorant-garamond-fontStyle">Development</span>
-            <span class="word cormorant-garamond-fontStyle">Testing</span>
-            <span class="word cormorant-garamond-fontStyle">Deployment</span>
-            <span class="word cormorant-garamond-fontStyle">Maintenance</span>
-            <span class="word cormorant-garamond-fontStyle">Optimization</span>
-            <span class="word cormorant-garamond-fontStyle">Code</span>
-          </div>
+    <div class="intro-screen" hidden aria-hidden="true">
+      <div class="intro-inner">
+        <div class="intro-mark">
+          <svg viewBox="0 0 72 72"><rect x="1" y="1" width="70" height="70" rx="17" pathLength="100" /></svg>
+          <span>DP</span>
         </div>
+        <p class="intro-name"><span>Daksh Pathak</span></p>
+        <p class="intro-role"><span>Software Engineer</span></p>
+        <span class="intro-bar"></span>
       </div>
     </div>
+
     <app-root></app-root>
   </body>
 </html>

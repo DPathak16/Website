@@ -1,22 +1,75 @@
-<section id="projects" class="projects-section">
-  <h2 class="projects-title">Featured Projects</h2>
-  <div class="projects-grid">
-    <div class="project-card glass" *ngFor="let project of projects">
-      <div class="project-header">
-        <img *ngIf="project.image" [src]="project.image" [alt]="project.title" class="project-thumb" />
-        <div>
-          <h3 class="project-name">{{ project.title }}</h3>
-          <span class="project-type" *ngIf="project.type">{{ project.type }}</span>
-        </div>
+<section id="projects" class="section">
+  <div class="container">
+    <div class="head">
+      <div class="section-head" appReveal>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Products I’ve helped design and build.</h2>
+        <p class="section-lead">
+          Production applications for clients and internal teams, from HR platforms to booking systems. Most are
+          private enterprise tools, so here’s what each one does and how it was built.
+        </p>
       </div>
-      <p class="project-desc">{{ project.description }}</p>
-      <ul class="project-tech" *ngIf="project.tech">
-        <li *ngFor="let tech of project.tech">{{ tech }}</li>
-      </ul>
-      <div class="project-links">
-        <a *ngIf="project.demo" [href]="project.demo" target="_blank" rel="noopener" class="project-link">Live Demo</a>
-        <a *ngIf="project.repo" [href]="project.repo" target="_blank" rel="noopener" class="project-link">Source Code</a>
+
+      <div class="filters" role="group" aria-label="Filter projects by company" appReveal>
+        @for (filter of filters; track filter) {
+          <button
+            type="button"
+            class="filter"
+            [class.active]="selected() === filter"
+            [attr.aria-pressed]="selected() === filter"
+            (click)="selected.set(filter)"
+          >
+            {{ filter }} <span class="mono">{{ count(filter) }}</span>
+          </button>
+        }
       </div>
+    </div>
+
+    <ul class="grid carousel" [appCarousel]="selected()" #row="carousel">
+      @for (project of visible(); track project.name; let i = $index) {
+        <li
+          class="card card-hover project"
+          [id]="'project-' + project.id"
+          [class.is-dimmed]="focus.dims(project.uses)"
+          [class.is-match]="focus.matches(project.uses)"
+          appReveal
+          appTilt
+          [revealDelay]="(i % 3) * 90"
+        >
+          <div class="top">
+            <span class="icon-tile"><app-icon [name]="project.icon" /></span>
+            <span class="category mono">{{ project.category }}</span>
+          </div>
+          <h3>{{ project.name }}</h3>
+          <p class="desc">{{ project.description }}</p>
+          <div class="chips">
+            @for (tag of project.tags; track tag) {
+              <span class="chip">{{ tag }}</span>
+            }
+          </div>
+          <p class="from">
+            <span>{{ project.company }} <span class="mono">· {{ project.period }}</span></span>
+            <a class="case-link" [routerLink]="['/projects', project.id]">
+              Case study<span class="sr-only">: {{ project.name }}</span>
+              <app-icon name="arrow-right" />
+            </a>
+          </p>
+        </li>
+      }
+    </ul>
+
+    <div class="pager">
+      <div class="dots">
+        @for (project of visible(); track project.name; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Show ' + project.name"
+            [attr.aria-current]="row.index() === i"
+            (click)="row.go(i)"
+          ></button>
+        }
+      </div>
+      <span class="count mono" aria-hidden="true">{{ row.index() + 1 }} / {{ visible().length }}</span>
     </div>
   </div>
 </section>

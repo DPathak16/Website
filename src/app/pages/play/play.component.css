@@ -1,0 +1,288 @@
+.play {
+  padding-block: 1.5rem 3rem;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.keys {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+}
+
+.stage {
+  position: relative;
+  height: clamp(320px, calc(100dvh - 12rem), 640px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stage:focus {
+  outline: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- HUD ---- */
+
+.hud {
+  position: absolute;
+  inset: 0.75rem 0.75rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hud.hidden {
+  opacity: 0;
+}
+
+.where,
+.score {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.where .mono {
+  color: var(--accent);
+}
+
+.track {
+  width: 4rem;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.6s var(--ease);
+}
+
+.score {
+  color: var(--text-muted);
+  pointer-events: auto;
+}
+
+.score b {
+  color: var(--text);
+}
+
+.hud-btn {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: -0.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  --icon-size: 0.8rem;
+}
+
+.milestone {
+  position: absolute;
+  top: 3.6rem;
+  left: 50%;
+  display: grid;
+  gap: 0.15rem;
+  width: min(26rem, calc(100% - 1.5rem));
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow);
+  translate: -50% 0;
+  animation: drop 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.milestone .mono {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.milestone strong {
+  font-family: var(--font-display);
+}
+
+.org,
+.milestone p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.milestone p {
+  margin-top: 0.3rem;
+  color: var(--text-subtle);
+}
+
+.toast {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--fill-ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  translate: -50% 0;
+  animation: pop 1.3s var(--ease) forwards;
+  pointer-events: none;
+}
+
+.toast.fixed {
+  background: var(--success);
+  color: #0b0b0d;
+}
+
+.toast.ouch {
+  background: #e5735a;
+  color: #0b0b0d;
+}
+
+.near {
+  position: absolute;
+  bottom: 4.5rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.45rem 0.6rem 0.45rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.85rem var(--font-sans);
+  translate: -50% 0;
+  animation: drop 0.3s var(--ease);
+  cursor: pointer;
+  --icon-size: 1rem;
+}
+
+.near span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Touch controls ---- */
+
+.pad {
+  position: absolute;
+  bottom: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pad.left {
+  left: 0.75rem;
+}
+
+.pad.right {
+  right: 0.75rem;
+}
+
+.pad button {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  color: var(--text);
+  font: 600 1.1rem var(--font-display);
+  touch-action: none;
+}
+
+.pad button:active {
+  background: var(--surface-2);
+}
+
+.pad .jump {
+  width: 4.6rem;
+  font-size: 0.95rem;
+  background: color-mix(in srgb, var(--fill) 85%, transparent);
+  color: var(--fill-ink);
+}
+
+@media (pointer: coarse) {
+  .stage {
+    height: clamp(260px, min(calc(100dvh - 9rem), 92vw), 600px);
+  }
+
+  .near {
+    bottom: 5.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .play {
+    padding-top: 1rem;
+  }
+
+  .stage {
+    border-radius: var(--radius);
+  }
+
+  .title-row .keys,
+  .score span:nth-child(3),
+  .track,
+  .milestone p {
+    display: none;
+  }
+
+  .where,
+  .score {
+    gap: 0.45rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .where .mono {
+    display: none;
+  }
+
+  .milestone {
+    top: 3rem;
+    padding: 0.7rem 0.9rem;
+  }
+}

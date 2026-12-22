@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page of the site. Add a line here when you add a project to src/app/data/portfolio.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dakshpathak.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/play</loc><priority>0.6</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/ems</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/drive-test</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/service-booking</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/srkkf</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/sphere</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/hcis</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/hirest</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/santokbaa</loc><priority>0.7</priority></url>
+  <url><loc>https://dakshpathak.vercel.app/projects/portfolio</loc><priority>0.7</priority></url>
+</urlset>

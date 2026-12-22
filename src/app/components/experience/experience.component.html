@@ -1,45 +1,79 @@
-<div class="experience-page">
-  <header class="experience-header">
-    <h1 class="fascinate-inline-regular">Professional Experience</h1>
-    <p class="fugaz-one-regular">Explore my journey through impactful roles and projects across Canada and India.</p>
-  </header>
-
-  <section class="experience-section">
-    <!-- Check if experienceData has content -->
-    <div *ngIf="getCountries().length > 0; else noData">
-      <!-- Loop through all countries -->
-      <div *ngFor="let country of getCountries()" class="country-section">
-        <h2 class="country-title righteous-regular">{{ experienceData[country]?.title || country }}</h2>
-
-        <!-- Loop through all companies in the country -->
-        <div class="experience-card" *ngFor="let exp of experienceData[country]?.items">
-          <div class="experience-card-header">
-            <h3 class="lilita-one-regular">{{ exp.company }}</h3>
-            <span class="experience-location bebas-neue-regular">{{ exp.location }}</span>
-            <span class="experience-role bebas-neue-regular">{{ exp.role }}</span>
-            <span class="experience-period bebas-neue-regular">{{ exp.period }}</span>
-          </div>
-
-          <div class="experience-card-body">
-            <h4 class="experience-card-responsibility caprasimo-regular" *ngIf="exp.points?.length">Responsibilities:</h4>
-            <ul class="experience-points cormorant-garamond-fontStyle" *ngIf="exp.points?.length">
-              <li *ngFor="let point of exp.points">{{ point }}</li>
-            </ul>
-
-            <h4 class="experience-card-projects caprasimo-regular" *ngIf="exp.projects?.length">Projects:</h4>
-            <ul class="experience-projects cormorant-garamond-fontStyle" *ngIf="exp.projects?.length">
-              <li *ngFor="let project of exp.projects">{{ project }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">Building production apps for teams in Canada and India.</h2>
     </div>
 
-    <!-- Fallback for no data -->
-    <ng-template #noData>
-      <div class="no-data">
-        <p>No experience data available at the moment. Please check back later.</p>
+    <ol class="timeline carousel" appCarousel #row="carousel" appTimelineProgress>
+      @for (job of jobs; track job.company) {
+        <li
+          class="item"
+          [id]="'job-' + job.id"
+          [class.is-dimmed]="focus.dims(job.uses)"
+          [class.expanded]="expanded().has(job.id)"
+          appReveal
+        >
+          <div class="meta">
+            <p class="period mono">{{ job.period }}</p>
+            <p class="location"><app-icon name="pin" /> {{ job.location }}</p>
+            @if (job.current) {
+              <span class="chip chip-accent now"><span class="dot" aria-hidden="true"></span> Current role</span>
+            }
+          </div>
+
+          <span class="marker" [class.current]="job.current" aria-hidden="true"></span>
+
+          <article class="card body" [class.is-match]="focus.matches(job.uses)">
+            <h3>{{ job.role }}</h3>
+            <p class="company">{{ job.company }}</p>
+
+            <ul class="points" [id]="'points-' + job.id">
+              @for (point of job.points; track $index) {
+                <li [class.extra]="$index >= preview">{{ point }}</li>
+              }
+            </ul>
+
+            <button
+              type="button"
+              class="more"
+              [attr.aria-expanded]="expanded().has(job.id)"
+              [attr.aria-controls]="'points-' + job.id"
+              (click)="toggle(job.id)"
+            >
+              {{ moreLabel(job) }}
+              <app-icon name="chevron-down" />
+            </button>
+
+            @if (job.projects?.length) {
+              <p class="projects">
+                <span class="mono">Key projects</span>
+                {{ job.projects!.join(' · ') }}
+              </p>
+            }
+
+            <div class="chips">
+              @for (tech of job.stack; track tech) {
+                <span class="chip">{{ tech }}</span>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ol>
+
+    <div class="pager">
+      <div class="dots">
+        @for (job of jobs; track job.company; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Show ' + job.role + ' at ' + job.company"
+            [attr.aria-current]="row.index() === i"
+            (click)="row.go(i)"
+          ></button>
+        }
       </div>
-    </ng-template>
-  </section>
-</div>
+      <span class="count mono" aria-hidden="true">{{ row.index() + 1 }} / {{ jobs.length }}</span>
+    </div>
+  </div>
+</section>

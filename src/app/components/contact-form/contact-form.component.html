@@ -1,0 +1,83 @@
+@if (status() === 'sent') {
+  <div class="done" role="status">
+    <span class="tick"><app-icon name="check" /></span>
+    <h3>Thanks, {{ firstName() }}! Your message is on its way.</h3>
+    <p>I’ll reply to the email address you gave.</p>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="again()">Send another message</button>
+  </div>
+} @else {
+  <form #form class="form" novalidate (submit)="submit($event)" aria-label="Send me a message">
+    <div class="row">
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input
+          id="cf-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          placeholder="Jane Smith"
+          required
+          (input)="clearError('name')"
+          [attr.aria-invalid]="!!errors().name"
+          [attr.aria-describedby]="errors().name ? 'cf-name-error' : null"
+        />
+        @if (errors().name; as error) {
+          <p id="cf-name-error" class="error">{{ error }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input
+          id="cf-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="jane@company.com"
+          required
+          (input)="clearError('email')"
+          [attr.aria-invalid]="!!errors().email"
+          [attr.aria-describedby]="errors().email ? 'cf-email-error' : null"
+        />
+        @if (errors().email; as error) {
+          <p id="cf-email-error" class="error">{{ error }}</p>
+        }
+      </div>
+    </div>
+    <div class="field">
+      <label for="cf-message">Message</label>
+      <textarea
+        id="cf-message"
+        name="message"
+        rows="5"
+        placeholder="Tell me about the role, the project or the problem you’re solving."
+        required
+        (input)="clearError('message')"
+        [attr.aria-invalid]="!!errors().message"
+        [attr.aria-describedby]="errors().message ? 'cf-message-error' : null"
+      ></textarea>
+      @if (errors().message; as error) {
+        <p id="cf-message-error" class="error">{{ error }}</p>
+      }
+    </div>
+
+    <!-- Honeypot: hidden from people, filled in by spam bots. -->
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-primary" [disabled]="status() === 'sending'">
+        <app-icon name="send" />
+        {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+      </button>
+      <p class="status" role="status">
+        @switch (status()) {
+          @case ('mailto') {
+            Your email app should open with the message ready to send.
+          }
+          @case ('error') {
+            <span class="error">Your message didn’t send. Please email me at <a [href]="'mailto:' + email">{{ email }}</a>.</span>
+          }
+        }
+      </p>
+    </div>
+  </form>
+}

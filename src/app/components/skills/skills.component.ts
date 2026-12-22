@@ -1,41 +1,47 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-// import { TabViewModule } from 'primeng/tabview';
-import { CardModule } from 'primeng/card';
-import { BadgeModule } from 'primeng/badge';
-import { AvatarModule } from 'primeng/avatar';
-import { TabsModule } from 'primeng/tabs';
-// import { SkillsService } from '../../services/skills/skills.service';
-import { HttpClient } from '@angular/common/http';
-import { isPlatformBrowser } from '@angular/common';
-import { Inject, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { PRACTICES, SKILL_GROUPS, SkillLevel } from '../../data/portfolio';
+import { IconComponent } from '../../shared/icon.component';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { SkillFocusService } from '../../shared/skill-focus.service';
+import { SkillExplorerComponent } from '../skill-explorer/skill-explorer.component';
 
-
+const LEVEL_LABELS: Record<SkillLevel, string> = {
+  5: 'Expert',
+  4: 'Advanced',
+  3: 'Proficient',
+};
 
 @Component({
   selector: 'app-skills',
-  standalone: true,
-  imports: [CommonModule, CardModule, BadgeModule, AvatarModule, TabsModule],
+  imports: [IconComponent, RevealDirective, NgTemplateOutlet, SkillExplorerComponent],
   templateUrl: './skills.component.html',
-  styleUrls: ['./skills.component.css'],
+  styleUrl: './skills.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent {
-  frontendSkills: any[] = [];
-  backendSkills: any[] = [];
-  toolsSkills: any[] = [];
+  protected readonly focus = inject(SkillFocusService);
+  protected readonly groups = SKILL_GROUPS;
+  protected readonly practices = PRACTICES;
+  protected readonly segments = [1, 2, 3, 4, 5];
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object, private http: HttpClient) {
-    this.fetchSkills();
+  /** On phones the groups become tabs, so only one shows at a time. */
+  protected readonly tab = signal(SKILL_GROUPS[0].id);
+  protected readonly tabLabels: Partial<Record<string, string>> = {
+    frontend: 'Frontend',
+    integration: 'APIs & Testing',
+    tools: 'Tools',
+  };
+
+  protected label(level: SkillLevel): string {
+    return LEVEL_LABELS[level];
   }
 
-  fetchSkills(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.http.get<{ frontendSkills: any[], backendSkills: any[], toolsSkills: any[] }>('/assets/skills/skills-data.json').subscribe(data => {
-        this.frontendSkills = data.frontendSkills;
-        this.backendSkills = data.backendSkills;
-        this.toolsSkills = data.toolsSkills;
-      });
+  protected explore(name: string): void {
+    this.focus.toggle(name);
+    if (this.focus.selected()) {
+      // Bring the results panel into view once it has rendered.
+      setTimeout(() => document.getElementById('skill-explorer')?.scrollIntoView({ block: 'nearest' }));
     }
   }
-  }
-
+}

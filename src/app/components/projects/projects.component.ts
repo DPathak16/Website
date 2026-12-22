@@ -1,31 +1,32 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PROJECTS } from '../../data/portfolio';
+import { CarouselDirective } from '../../shared/carousel.directive';
+import { IconComponent } from '../../shared/icon.component';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { SkillFocusService } from '../../shared/skill-focus.service';
+import { TiltDirective } from '../../shared/tilt.directive';
+
+const ALL = 'All';
 
 @Component({
   selector: 'app-projects',
-  imports: [CommonModule],
+  imports: [RouterLink, CarouselDirective, IconComponent, RevealDirective, TiltDirective],
   templateUrl: './projects.component.html',
-  styleUrls: ['./projects.component.css']
+  styleUrl: './projects.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent {
-  projects = [
-    {
-      title: 'Portfolio Site',
-      description: 'A beautiful site built with Angular 19',
-      image: 'assets/portfolio-site.png',
-      type: 'Web App',
-      tech: ['Angular', 'TypeScript', 'Node.js'],
-      demo: 'https://portfolio-site-demo.com',
-      repo: 'https://github.com/your-username/portfolio-site'
-    },
-    {
-      title: 'Todo App',
-      description: 'A fully functional todo app using RxJS',
-      image: 'assets/todo-app.png',
-      type: 'Web App',
-      tech: ['Angular', 'RxJS', 'Node.js'],
-      demo: 'https://todo-app-demo.com',
-      repo: 'https://github.com/your-username/todo-app'
-    },
-  ];
+  protected readonly filters = [ALL, ...new Set(PROJECTS.map((p) => p.company))];
+  protected readonly selected = signal(ALL);
+  protected readonly focus = inject(SkillFocusService);
+
+  protected readonly visible = computed(() => {
+    const filter = this.selected();
+    return filter === ALL ? PROJECTS : PROJECTS.filter((p) => p.company === filter);
+  });
+
+  protected count(filter: string): number {
+    return filter === ALL ? PROJECTS.length : PROJECTS.filter((p) => p.company === filter).length;
+  }
 }

@@ -1,148 +1,103 @@
-.contact-section {
-  padding: 40px 20px;
-  background-color: #000; /* Black background */
-  color: #d2ae93; /* Warm beige text */
-  font-family: 'Roboto', sans-serif;
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   text-align: center;
 }
 
-.contact-section h2 {
-  font-size: 5rem;
-  color: #d2ae93; /* Bright yellow for title */
-  font-family: 'Fascinate Inline', cursive;
-  margin-bottom: 20px;
+.glow {
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 120%;
+  background: radial-gradient(closest-side, var(--accent-glow), transparent);
+  pointer-events: none;
 }
 
-.contact-section form {
-  margin-bottom: 30px;
+.panel > :not(.glow) {
+  position: relative;
 }
 
-.contact-section input,
-.contact-section textarea {
-  width: 100%;
-  max-width: 500px;
-  margin: 10px auto;
-  padding: 10px;
-  border: 2px solid #d2ae93;
-  border-radius: 5px;
-  background-color: #1a1a1a; /* Dark input background */
-  color: #fff;
-  font-size: 1rem;
-  font-family: 'Roboto', sans-serif;
+.eyebrow::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
 }
 
-.contact-section button {
-  padding: 10px 20px;
-  background-color: #f7d708; /* Bright yellow button */
-  color: #000;
-  border: none;
-  border-radius: 5px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+.title {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: clamp(2.2rem, 5.5vw, 3.75rem);
+  letter-spacing: -0.03em;
 }
 
-.contact-section button:hover {
-  background-color: #d2ae93; /* Warm beige on hover */
-  transform: translateY(-3px); /* Lift effect */
+.lead {
+  max-width: 36rem;
+  margin: 1.25rem auto 0;
+  font-size: 1.1rem;
+  color: var(--text-muted);
 }
 
-.contact-section button:active {
-  transform: translateY(0); /* Reset lift effect on click */
+.or {
+  margin-top: 2.25rem;
+  font-size: 0.85rem;
+  color: var(--text-subtle);
 }
 
-/* Contact Icons */
-.contact-icons {
+.email-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 250px;
-  margin-top: 20px;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
 }
 
-.contact-icons a {
-  display: inline-block;
-  width: 150px;
-  height: 150px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.copy {
+  min-width: 9.5rem;
 }
 
-.contact-icons a img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
 }
 
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .contact-section h2 {
-    font-size: 4rem; /* Adjust header size for tablets */
-  }
-
-  .contact-section input,
-  .contact-section textarea {
-    max-width: 400px; /* Reduce input width for tablets */
-  }
-
-  .contact-icons {
-    gap: 150px; /* Reduce gap between icons */
-  }
-
-  .contact-icons a {
-    width: 120px;
-    height: 120px; /* Adjust icon size */
-  }
+.links a,
+.links span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
 }
 
-@media (max-width: 768px) {
-  .contact-section h2 {
-    font-size: 3rem; /* Adjust header size for smaller screens */
-  }
-
-  .contact-section input,
-  .contact-section textarea {
-    max-width: 350px; /* Further reduce input width */
-  }
-
-  .contact-icons {
-    gap: 30px; /* Reduce gap for vertical layout */
-  }
-
-  .contact-icons a {
-    width: 100px;
-    height: 100px; /* Smaller icon size */
-  }
+.links a:hover {
+  color: var(--accent);
 }
 
-@media (max-width: 480px) {
-  .contact-section h2 {
-    font-size: 2.5rem; /* Smaller header size for mobile */
-  }
-
-  .contact-section input,
-  .contact-section textarea {
-    max-width: 300px; /* Reduce input width for mobile */
-  }
-
-  .contact-icons a {
-    width: 80px;
-    height: 80px; /* Smaller icon size for mobile */
-  }
+.links .icon {
+  --icon-size: 1.1rem;
 }
 
-@media (max-width: 360px) {
-  .contact-section h2 {
-    font-size: 2rem; /* Further reduce header size for very small screens */
-  }
-
-  .contact-section input,
-  .contact-section textarea {
-    max-width: 250px; /* Further reduce input width */
-  }
-
-  .contact-icons a {
-    width: 70px;
-    height: 70px; /* Smallest icon size */
-  }
+.links .arrow {
+  --icon-size: 0.9rem;
+  transition: transform 0.2s var(--ease);
 }
 
+.links a:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 540px) {
+  .email-row .btn {
+    width: 100%;
+  }
+}
