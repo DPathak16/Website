@@ -28,6 +28,20 @@
   background: linear-gradient(var(--border-strong), transparent);
 }
 
+/* The part of the rail already read, drawn by TimelineProgressDirective from the first marker to the last. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: var(--rail-top, 0);
+  left: calc(var(--rail-left, 0px) - 1px);
+  width: 2px;
+  height: var(--rail-length, 0);
+  background: linear-gradient(var(--accent), var(--accent-strong));
+  transform: scaleY(var(--rail-progress, 0));
+  transform-origin: top;
+  transition: transform 0.35s ease-out;
+}
+
 .meta {
   grid-column: 1;
   grid-row: 1;
@@ -76,8 +90,12 @@
   border-radius: 50%;
   border: 2px solid var(--border-strong);
   background: var(--bg);
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
+.marker.lit,
 .marker.current {
   border-color: var(--accent);
   background: var(--accent);
@@ -181,6 +199,7 @@ h3 {
     flex-direction: column;
   }
 
+  .timeline::before,
   .item::before,
   .marker {
     display: none;

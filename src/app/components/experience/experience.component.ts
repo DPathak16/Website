@@ -4,10 +4,11 @@ import { CarouselDirective } from '../../shared/carousel.directive';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { SkillFocusService } from '../../shared/skill-focus.service';
+import { TimelineProgressDirective } from '../../shared/timeline-progress.directive';
 
 @Component({
   selector: 'app-experience',
-  imports: [CarouselDirective, IconComponent, RevealDirective],
+  imports: [CarouselDirective, IconComponent, RevealDirective, TimelineProgressDirective],
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

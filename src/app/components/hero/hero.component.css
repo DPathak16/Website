@@ -258,7 +258,7 @@
   }
 
   .role .muted {
-    display: block;
+    display: grid;
   }
 
   .tagline {

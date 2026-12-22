@@ -1,5 +1,5 @@
 <section id="top" class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"><canvas appHeroField></canvas></div>
 
   <div class="container hero-grid">
     <div class="copy">
@@ -13,7 +13,11 @@
         {{ profile.name }}
       </h1>
       <p class="role">
-        {{ profile.role }} <span class="slash" aria-hidden="true">/</span> <span class="muted">Angular specialist</span>
+        {{ profile.role }} <span class="slash" aria-hidden="true">/</span>&ngsp;
+        <span class="sr-only">{{ profile.specialties.join(', ') }}</span>
+        <span class="muted typed" aria-hidden="true" [attr.data-longest]="longestSpecialty"
+          ><span [appTypedText]="profile.specialties">{{ profile.specialties[0] }}</span></span
+        >
       </p>
       <p class="tagline">{{ profile.tagline }}</p>
 
@@ -70,7 +74,7 @@
       @for (stat of stats; track stat.label) {
         <div class="stat">
           <dt>{{ stat.label }}</dt>
-          <dd>{{ stat.value }}</dd>
+          <dd appCountUp>{{ stat.value }}</dd>
         </div>
       }
     </dl>

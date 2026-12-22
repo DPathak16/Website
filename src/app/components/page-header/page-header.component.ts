@@ -34,7 +34,7 @@ import { ThemeService } from '../../shared/theme.service';
           </button>
           <button
             type="button"
-            class="icon-btn"
+            class="icon-btn theme-toggle"
             (click)="theme.toggle()"
             [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
           >

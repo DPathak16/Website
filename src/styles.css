@@ -468,6 +468,76 @@ kbd {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   Page transitions (PageTransitions and ThemeService add the classes on <html>)
+   ========================================================================== */
+::view-transition {
+  pointer-events: none;
+}
+
+/* The header stays put above the page while it changes. */
+.page-transition app-navbar .nav,
+.page-transition app-page-header .bar {
+  view-transition-name: site-header;
+}
+
+.page-transition::view-transition-old(root),
+.page-transition::view-transition-new(root),
+.page-transition::view-transition-old(project-title),
+.page-transition::view-transition-new(project-title) {
+  animation-duration: 0.25s;
+}
+
+.page-transition::view-transition-group(project-box),
+.page-transition::view-transition-group(project-title) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+
+/* The card's outline grows to the size of the case study heading; what's inside keeps its size and fades. */
+.page-transition::view-transition-image-pair(project-box) {
+  overflow: clip;
+  border-radius: var(--radius);
+}
+
+.opening-project::view-transition-image-pair(project-box) {
+  animation: card-dissolve 0.45s ease both;
+}
+
+.page-transition::view-transition-old(project-box),
+.page-transition::view-transition-new(project-box) {
+  width: auto;
+  height: auto;
+  animation-duration: 0.12s;
+}
+
+/* The old text is gone before the new text shows, so the two never read over each other. */
+.page-transition::view-transition-new(project-box) {
+  animation-delay: 0.1s;
+  animation-duration: 0.25s;
+  animation-fill-mode: both;
+}
+
+@keyframes card-dissolve {
+  from {
+    background-color: var(--surface);
+  }
+}
+
+/* The new theme is revealed by a growing circle, so neither side fades. */
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Colors must change at once: the circle would otherwise reveal them mid-fade. */
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

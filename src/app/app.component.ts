@@ -10,6 +10,7 @@ import {
 import { NavigationEnd, NavigationStart, Router, RouterOutlet, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { CommandPaletteComponent } from './components/command-palette/command-palette.component';
+import { PageTransitions } from './shared/page-transitions.service';
 import { SiteActions } from './shared/site-actions.service';
 
 @Component({
@@ -23,6 +24,7 @@ export class AppComponent {
   private readonly router = inject(Router);
   private readonly actions = inject(SiteActions);
   private readonly injector = inject(Injector);
+  private readonly transitions = inject(PageTransitions);
 
   constructor() {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) {
@@ -55,6 +57,7 @@ export class AppComponent {
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
+      this.transitions.settle();
     });
   }
 

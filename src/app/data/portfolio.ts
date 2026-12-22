@@ -8,6 +8,8 @@ import { IconName } from '../shared/icon.component';
 export interface Profile {
   name: string;
   role: string;
+  /** Typed out in turn next to the role in the hero. The first is the one that stays. */
+  specialties: string[];
   tagline: string;
   location: string;
   email: string;
@@ -135,6 +137,7 @@ export const CONTACT_FORM = {
 export const PROFILE: Profile = {
   name: 'Daksh Pathak',
   role: 'Software Engineer',
+  specialties: ['Angular specialist', 'TypeScript developer', 'React developer'],
   tagline:
     'I build fast, secure and accessible web applications with TypeScript, Angular and React, from the first wireframe to production release.',
   location: 'Kitchener, ON, Canada',

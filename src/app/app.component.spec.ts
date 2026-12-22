@@ -8,6 +8,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { CareerGame, type Palette } from './pages/play/career-game';
 import { clearSavedGame, readSavedGame, writeSavedGame } from './pages/play/game-save';
 import { buildLevel } from './pages/play/level';
+import { countText } from './shared/count-up.directive';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -123,5 +124,19 @@ describe('Career Quest saves', () => {
     expect(readSavedGame()?.playedMs).toBe(1234);
     sessionStorage.setItem('career-quest', '{not json');
     expect(readSavedGame()).toBeNull();
+  });
+});
+
+describe('Count-up numbers', () => {
+  it('should count from zero, keeping the text around the number', () => {
+    expect(countText('5+', 0)).toBe('0+');
+    expect(countText('5+', 0.5)).toBe('3+');
+    expect(countText('5+', 1)).toBe('5+');
+  });
+
+  it('should count a range from its first number, and leave plain text alone', () => {
+    expect(countText('14–19', 0)).toBe('14–14');
+    expect(countText('14–19', 1)).toBe('14–19');
+    expect(countText('Angular', 0.5)).toBe('Angular');
   });
 });
